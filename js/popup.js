@@ -309,7 +309,7 @@ $("#personio").addEventListener("click", () =>
 );
 $("#expand").addEventListener("click", () =>
   chrome.tabs.create({
-    url: "chrome-extension://mccdjimndibgbkeailnffolddpimgbmp/index.html",
+    url: "chrome-extension://aadclkefmciaiebjfnhjdpbdpelgmdlg/index.html",
   }),
 );
 $("#options").addEventListener("click", () => chrome.runtime.openOptionsPage());

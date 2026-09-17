@@ -9,6 +9,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
+  "homepage_url": "https://github.com/splixx05/electric-midnight-dashboard",
   "action": {
     "default_title": "Quick Access",
     "default_popup": "popup.html"
