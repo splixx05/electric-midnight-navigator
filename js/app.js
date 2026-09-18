@@ -207,9 +207,6 @@ function renderPalette(filter) {
 function executeCommand(id) {
   closePalette();
   switch (id) {
-    case "focus-search":
-      $("#search").focus();
-      break;
     case "dashboard":
       setMode("dashboard");
       $("#search").focus();
@@ -223,11 +220,8 @@ function executeCommand(id) {
     case "gdrive":
       setMode("gdrive");
       break;
-    case "web":
-      setMode("web");
-      break;
     case "customize":
-      chrome.runtime.openOptionsPage();
+      window.location.href = "options.html";
       break;
     default:
       console.warn(`Unknown command: ${id}`);
@@ -318,6 +312,9 @@ document.addEventListener("keydown", (e) => {
   }
 });
 // tool section in the header //
+$("#expand").addEventListener("click", () => {
+  window.location.href = "dashboard.html";
+});
 $("#edit-shortcuts").addEventListener("click", () => {
   window.location.href = "options.html";
 });
@@ -356,14 +353,6 @@ $("#personio").addEventListener("click", () =>
     height: 1200,
   }),
 );
-// $("#expand").addEventListener("click", () =>
-//   chrome.tabs.create({
-//     url: "chrome-extension://mccdjimndibgbkeailnffolddpimgbmp/index.html",
-//   }),
-// );
-// $("#options").addEventListener("click", () =>
-//   chrome.tabs.create({ url: "chrome://extensions" }),
-// );
 
 // buttons in the footer //
 $("#settings").addEventListener("click", () =>

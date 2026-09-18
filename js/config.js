@@ -61,12 +61,10 @@ const DASHBOARD = {
   },
 
   commands: [
-    { id: "focus-search", name: "Focus search" },
     { id: "dashboard", name: "Search dashboard" },
     { id: "confluence", name: "Search Confluence" },
     { id: "bookmarks", name: "Search Bookmarks" },
     { id: "gdrive", name: "Search Google Drive" },
-    { id: "web", name: "Search web" },
     { id: "customize", name: "Customize dashboard" },
   ],
 

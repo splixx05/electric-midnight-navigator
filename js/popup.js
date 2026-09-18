@@ -47,10 +47,6 @@ function renderShortcuts() {
 function setMode(mode) {
   state.mode = mode;
   const m = state.modes[mode];
-  $("#mode-icon").textContent = m.icon;
-  $("#mode-label").textContent = m.label;
-  $("#mode-menu").classList.add("hidden");
-  $("#search-results").classList.add("hidden");
   $("#search").placeholder =
     mode === "dashboard"
       ? "Search your dashboard…"
@@ -61,7 +57,7 @@ function setMode(mode) {
           : mode === "gdrive"
             ? "Search in your Google Drive…"
             : "What are you looking for?…";
-  $("#search").focus();
+  $("#search");
 }
 
 function openUrl(url) {
@@ -124,7 +120,9 @@ function submitSearch() {
     target = DASHBOARD.search.confluence.url + encodeURIComponent(q);
   else if (state.mode === "bookmarks")
     target = DASHBOARD.search.bookmarks + encodeURIComponent(q);
-  else target = DASHBOARD.search.gdrive + encodeURIComponent(q);
+  else if (state.mode === "gdrive")
+    target = DASHBOARD.search.gdrive + encodeURIComponent(q);
+  else target = DASHBOARD.search.web + encodeURIComponent(q);
 
   openUrl(target);
 }
@@ -180,6 +178,9 @@ function executeCommand(id) {
     case "gdrive":
       setMode("gdrive");
       break;
+    case "customize":
+      window.location.href = "options.html";
+      break;
     default:
       console.warn(`Unknown command: ${id}`);
   }
@@ -201,14 +202,6 @@ async function loadUserData() {
     });
   }
 }
-
-// $("#search-mode").addEventListener("click", (e) => {
-//   e.stopPropagation();
-//   $("#mode-menu").classList.toggle("hidden");
-//   $("#search-results").classList.add("hidden");
-// });
-
-// $("#search-submit").addEventListener("click", submitSearch);
 
 $("#search").addEventListener("input", (e) =>
   renderSearchResults(e.target.value),
@@ -232,7 +225,6 @@ document
 
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".search-wrap")) {
-    $("#mode-menu").classList.add("hidden");
     $("#search-results").classList.add("hidden");
   }
 });
@@ -269,9 +261,6 @@ document.addEventListener("keydown", (e) => {
   }
 });
 // tool section in the header //
-$("#edit-shortcuts").addEventListener("click", () => {
-  window.location.href = "options.html";
-});
 $("#notify").addEventListener("click", () =>
   chrome.windows.create({
     url: "https://mail.google.com/",
@@ -309,7 +298,7 @@ $("#personio").addEventListener("click", () =>
 );
 $("#expand").addEventListener("click", () =>
   chrome.tabs.create({
-    url: "chrome-extension://aadclkefmciaiebjfnhjdpbdpelgmdlg/index.html",
+    url: chrome.runtime.getURL("dashbaord.html"),
   }),
 );
 $("#options").addEventListener("click", () => chrome.runtime.openOptionsPage());

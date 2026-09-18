@@ -102,7 +102,6 @@ h1 {
 }
 .search-wrap:hover {
   box-shadow: 0 2px 18px rgba(23, 147, 209, 0.3);
-  transition: 0.15s ease;
   border-radius: 13px;
 }
 .search {

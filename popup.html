@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quick Access</title>
     <link rel="icon" type="image/png" sizes="32x32" href="icons/icon16.png" />
-    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/popup.css" />
   </head>
   <body>
     <main class="shell">
@@ -30,38 +30,12 @@
             placeholder="Search your dashboard…"
           />
         </div>
-
-        <div id="mode-menu" class="mode-menu card hidden">
-          <button data-mode="dashboard">
-            <span>󰘳</span
-            ><span><b>Dashboard</b><small>Shortcuts & tools</small></span>
-          </button>
-          <button data-mode="confluence">
-            <span></span
-            ><span
-              ><b>Confluence</b><small>Search Confluence + Jira</small></span
-            >
-          </button>
-          <button data-mode="bookmarks">
-            <span></span
-            ><span><b>Bookmarks</b><small>Search bookmarks</small></span>
-          </button>
-          <button data-mode="gdrive">
-            <span></span
-            ><span><b>G-Drive</b><small>Search G-Drive</small></span>
-          </button>
-          <button data-mode="web">
-            <span></span
-            ><span><b>Web</b><small>Search the internet</small></span>
-          </button>
-        </div>
         <div id="search-results" class="search-results card hidden"></div>
       </section>
 
       <section class="section">
         <div class="section-head">
           <div class="eyebrow">Shortcuts</div>
-          <button class="ghost" id="edit-shortcuts">Customize</button>
         </div>
         <div id="shortcuts" class="tools-grid"></div>
       </section>
