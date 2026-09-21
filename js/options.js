@@ -111,7 +111,7 @@ function add(type) {
 }
 
 $("#back-to-main").addEventListener("click", () => {
-  window.location.href = chrome.runtime.getURL("index.html");
+  window.location.href = chrome.runtime.getURL("dashboard.html");
 });
 
 $("#add-shortcut").addEventListener("click", () => add("shortcut"));

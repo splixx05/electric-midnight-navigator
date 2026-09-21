@@ -298,7 +298,7 @@ $("#personio").addEventListener("click", () =>
 );
 $("#expand").addEventListener("click", () =>
   chrome.tabs.create({
-    url: chrome.runtime.getURL("dashbaord.html"),
+    url: chrome.runtime.getURL("dashboard.html"),
   }),
 );
 $("#options").addEventListener("click", () => chrome.runtime.openOptionsPage());

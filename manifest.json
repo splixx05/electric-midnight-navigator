@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "EM Dashboard",
-  "version": "0.4.0",
-  "description": "A command center for Chrome.",
+  "name": "Electric Midnight Navigator",
+  "version": "0.5.0",
+  "description": "A navigator for your Chrome including new tab, Dashboard and a quick launcher.",
 
   "icons": {
     "16": "icons/icon16.png",
@@ -11,7 +11,7 @@
     "128": "icons/icon128.png"
   },
 
-  "homepage_url": "https://github.com/splixx05/electric-midnight-dashboard",
+  "homepage_url": "https://github.com/splixx05/electric-midnight-navigator",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },

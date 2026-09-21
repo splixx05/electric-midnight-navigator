@@ -1,22 +1,22 @@
 :root {
   --cyan: #1793d1;
   --violet: #9a63ff;
-  --text: #dbe6ff;
-  --muted: #65769b;
   --fg: #7898c7;
-  --bg: #101322;
-  --panel: #151a2d;
-  --panel2: #181f36;
-  --border: #283352;
-  --hover: #1b2643;
-  --danger: #d77b9a;
+  --text: #b4c9ff;
+  --muted: #4a6070;
+  --bg: #071321;
+  --panel: #182749;
+  --panel2: rgba(24, 31, 64, 0.3);
+  --border: #283457;
+  --hover: #182749;
+  --danger: #ff4747;
 }
 * {
   box-sizing: border-box;
 }
 @font-face {
-  font-family: "Roboto-Medium";
-  src: url("../fonts/Roboto-Medium.ttf") format("truetype");
+  font-family: "Roboto-Regular";
+  src: url("../fonts/Roboto-Regular.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -38,21 +38,22 @@
 body {
   margin: 0;
   min-height: 100vh;
-  color: var(--text);
+  color: var(--fg);
   background:
     radial-gradient(
-      circle at 80% 5%,
+      circle at 95% 0%,
       rgba(23, 147, 209, 0.1),
       transparent 30rem
     ),
     radial-gradient(
-      circle at 20% 75%,
-      rgba(120, 80, 210, 0.07),
-      transparent 26rem
+      circle at 0% 95%,
+      rgba(23, 147, 209, 0.1),
+      transparent 25rem
     ),
     var(--bg);
   font-family:
-    Roboto-Medium,
+    Roboto-Regular,
+    Syncopate-Bold,
     JetBrainsMonoNerdFont-Medium,
     system-ui,
     -apple-system,
@@ -68,6 +69,7 @@ input {
   width: min(1100px, calc(100% - 40px));
   margin: auto;
   padding: 45px 0;
+  animation: fade-in;
 }
 header {
   display: flex;
@@ -89,7 +91,7 @@ header p {
   margin: 7px 0 0;
 }
 .panel {
-  background: rgba(21, 26, 45, 0.84);
+  background: rgba(24, 39, 73, 0.3);
   border: 1px solid var(--border);
   border-radius: 13px;
   padding: 20px;
@@ -143,10 +145,6 @@ h2 {
   border: 1px solid transparent;
   border-radius: 9px;
 }
-.editor-row:hover {
-  background: rgba(24, 31, 54, 0.65);
-  border-color: var(--border);
-}
 .editor-row.dragging {
   opacity: 0.45;
 }
@@ -159,6 +157,9 @@ h2 {
   padding: 0 9px;
   outline: 0;
   font-size: 11px;
+}
+.editor-row input:hover {
+  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
 }
 .editor-row input:focus {
   border-color: var(--cyan);
@@ -207,6 +208,22 @@ footer {
 .saved.show {
   opacity: 1;
 }
+
+.panel,
+.header,
+.primary {
+  animation: fade-in 0.9s ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 800px) {
   .editor-row {
     grid-template-columns: 32px 42px 1fr 32px;

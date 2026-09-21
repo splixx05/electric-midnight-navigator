@@ -6,7 +6,7 @@
   --muted: #4a6070;
   --bg: #071321;
   --panel: #182749;
-  --panel2: #181f36;
+  --panel2: rgba(24, 31, 64, 0.3);
   --border: #283457;
   --hover: #182749;
 }
@@ -38,7 +38,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  color: var(--text);
+  color: var(--fg);
   background:
     radial-gradient(
       circle at 95% 0%,
@@ -126,7 +126,7 @@ h1 {
   outline: 0;
   background: none;
   color: var(--text);
-  font-size: 15px;
+  font-size: 18px;
 }
 .search input::placeholder {
   color: var(--muted);
@@ -156,10 +156,10 @@ h1 {
   box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
 }
 .mode-button {
-  font-size: 12px;
+  font-size: 13px;
 }
 .submit-button {
-  font-size: 17px;
+  font-size: 18px;
   color: var(--cyan);
 }
 .mode-menu {
@@ -177,23 +177,23 @@ h1 {
   gap: 12px;
   padding: 10px;
   border: 0;
-  background: var(--bg);
+  background: var(--panel2);
   border-radius: 8px;
   text-align: left;
   cursor: pointer;
 }
 .mode-menu button:hover {
-  background: var(--hover);
+  border: var(--hover);
   box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
 }
 .mode-menu b {
   display: block;
-  font-size: 13px;
+  font-size: 15px;
 }
 .mode-menu small {
   display: block;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 11px;
   margin-top: 2px;
 }
 .search-results {
@@ -224,7 +224,7 @@ h1 {
   display: block;
 }
 .search-result b {
-  font-size: 12px;
+  font-size: 13px;
 }
 .search-result small {
   color: var(--muted);
@@ -430,9 +430,8 @@ h1 {
   margin-top: 3px;
 }
 .hr {
-  border-top: 1px solid var(--border);
-  margin-bottom: 10px;
-  border-color: #101322;
+  border: 1px solid rgba(23, 147, 209, 0.3);
+  margin-bottom: 25px;
 }
 .footer {
   display: flex;
@@ -516,7 +515,25 @@ kbd {
   transform: translateY(-12px);
   cursor: pointer;
 }
+.header,
+.eyebrow,
+.shortcut,
+.card,
+.quick-access {
+  animation: fade-in 0.7s ease-out;
+}
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    /* transform: translateX(-80px); */
+  }
+
+  to {
+    opacity: 1;
+    /* transform: translateX(0); */
+  }
+}
 @media (max-width: 900px) {
   .tools-grid {
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
