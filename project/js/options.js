@@ -1,6 +1,6 @@
 const $ = (s) => document.querySelector(s);
 let shortcuts = [];
-let tools = [];
+let apps = [];
 
 function esc(value) {
   return String(value ?? "")
@@ -13,12 +13,12 @@ function esc(value) {
 async function load() {
   const data = await chrome.storage.local.get({
     shortcuts: DASHBOARD.defaults.shortcuts,
-    tools: DASHBOARD.defaults.tools,
+    apps: DASHBOARD.defaults.apps,
   });
   shortcuts = data.shortcuts;
-  tools = data.tools;
+  apps = data.apps;
   render("shortcuts", shortcuts, "shortcut");
-  render("tools", tools, "tool");
+  render("apps", apps, "tool");
 }
 
 function render(containerId, items, type) {
@@ -84,7 +84,7 @@ function sync(containerId, items, type) {
 }
 
 async function save() {
-  await chrome.storage.local.set({ shortcuts, tools });
+  await chrome.storage.local.set({ shortcuts, apps });
   const saved = $("#saved");
   saved.textContent = "Saved";
   saved.classList.add("show");
@@ -96,18 +96,15 @@ function saveAndRender(containerId, items, type) {
 }
 
 function add(type) {
-  const items = type === "shortcut" ? shortcuts : tools;
+  const items = type === "shortcut" ? shortcuts : apps;
   items.push(
     type === "tool"
       ? {
-          name: "New tool",
-          icon: "↗",
           url: "https://",
-          description: "Description",
         }
-      : { name: "New shortcut", icon: "↗", url: "https://" },
+      : { name: "New shortcut", url: "https://" },
   );
-  saveAndRender(type === "tool" ? "tools" : "shortcuts", items, type);
+  saveAndRender(type === "tool" ? "apps" : "shortcuts", items, type);
 }
 
 $("#back-to-main").addEventListener("click", () => {
@@ -118,12 +115,12 @@ $("#add-shortcut").addEventListener("click", () => add("shortcut"));
 $("#add-tool").addEventListener("click", () => add("tool"));
 
 $("#reset").addEventListener("click", async () => {
-  if (!confirm("Reset shortcuts and tools to the built-in defaults?")) return;
+  if (!confirm("Reset shortcuts and apps to the built-in defaults?")) return;
   shortcuts = structuredClone(DASHBOARD.defaults.shortcuts);
-  tools = structuredClone(DASHBOARD.defaults.tools);
+  apps = structuredClone(DASHBOARD.defaults.apps);
   await save();
   render("shortcuts", shortcuts, "shortcut");
-  render("tools", tools, "tool");
+  render("apps", apps, "tool");
 });
 
 load();

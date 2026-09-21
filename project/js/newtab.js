@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s);
 const state = {
   mode: "dashboard",
   shortcuts: [],
-  tools: [],
+  apps: [],
   modes: {
     dashboard: { label: "Dashboard", icon: "󰘳" },
     confluence: { label: "Confluence", icon: "" },
@@ -30,18 +30,41 @@ function safeUrl(url) {
   }
 }
 
+function getTargetIcon(url) {
+  const faviconUrl = new URL(chrome.runtime.getURL("_favicon/"));
+
+  faviconUrl.searchParams.set("pageUrl", url);
+  faviconUrl.searchParams.set("size", "32");
+
+  return faviconUrl.toString();
+}
+
 function renderShortcuts() {
   $("#shortcuts").innerHTML = state.shortcuts.length
     ? state.shortcuts
-        .map(
-          (link) => `
-      <a class="shortcut card" href="${escapeHtml(safeUrl(link.url))}" target="_blank" rel="noopener noreferrer">
-        <span class="shortcut-icon">${escapeHtml(link.icon || "↗")}</span>
-        <span>${escapeHtml(link.name)}</span>
-      </a>`,
-        )
+        .map((link) => {
+          const url = safeUrl(link.url);
+
+          return `
+              <a class="shortcut card"
+                 href="${escapeHtml(url)}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+
+                <span class="shortcut-icon">
+                  <img
+                    src="${getTargetIcon(url)}"
+                    alt=""
+                    loading="lazy"
+                  >
+                </span>
+
+                <span>${escapeHtml(link.name)}</span>
+              </a>
+            `;
+        })
         .join("")
-    : `<div class="empty">No shortcuts yet.</div>`;
+    : `<div class="empty">No shortcuts yet. Click Customize to add one.</div>`;
 }
 
 function setMode(mode) {
@@ -66,7 +89,7 @@ function openUrl(url) {
 
 function dashboardMatches(query) {
   const q = query.toLowerCase();
-  return [...state.shortcuts, ...state.tools]
+  return [...state.shortcuts, ...state.apps]
     .filter((item) => item.name.toLowerCase().includes(q))
     .filter(
       (item, index, arr) => arr.findIndex((x) => x.url === item.url) === index,
@@ -92,7 +115,7 @@ function renderSearchResults(query) {
       </button>`,
         )
         .join("")
-    : `<div class="empty">No matching shortcuts or tools.</div>`;
+    : `<div class="empty">No matching shortcuts or apps.</div>`;
   box.classList.remove("hidden");
   box.querySelectorAll("[data-result]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -189,16 +212,16 @@ function executeCommand(id) {
 async function loadUserData() {
   const stored = await chrome.storage.local.get({
     shortcuts: null,
-    tools: null,
+    apps: null,
   });
 
   state.shortcuts = stored.shortcuts ?? DASHBOARD.defaults.shortcuts;
-  state.tools = stored.tools ?? DASHBOARD.defaults.tools;
+  state.apps = stored.apps ?? DASHBOARD.defaults.apps;
 
-  if (stored.shortcuts === null || stored.tools === null) {
+  if (stored.shortcuts === null || stored.apps === null) {
     await chrome.storage.local.set({
       shortcuts: state.shortcuts,
-      tools: state.tools,
+      apps: state.apps,
     });
   }
 }
@@ -297,11 +320,9 @@ $("#personio").addEventListener("click", () =>
   }),
 );
 $("#expand").addEventListener("click", () => {
-  window.location.href = chrome.runtime.getURL(".html");
-});
-$("#expand").addEventListener("click", () => {
   window.location.href = chrome.runtime.getURL("dashboard.html");
 });
+$("#options").addEventListener("click", () => chrome.runtime.openOptionsPage());
 
 // buttons in the footer //
 $("#settings").addEventListener("click", () =>

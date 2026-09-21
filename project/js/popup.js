@@ -30,18 +30,41 @@ function safeUrl(url) {
   }
 }
 
+function getTargetIcon(url) {
+  const faviconUrl = new URL(chrome.runtime.getURL("_favicon/"));
+
+  faviconUrl.searchParams.set("pageUrl", url);
+  faviconUrl.searchParams.set("size", "32");
+
+  return faviconUrl.toString();
+}
+
 function renderShortcuts() {
   $("#shortcuts").innerHTML = state.shortcuts.length
     ? state.shortcuts
-        .map(
-          (link) => `
-      <a class="shortcut card" href="${escapeHtml(safeUrl(link.url))}" target="_blank" rel="noopener noreferrer">
-        <span class="shortcut-icon">${escapeHtml(link.icon || "↗")}</span>
-        <span>${escapeHtml(link.name)}</span><span class="arrow">↗</span>
-      </a>`,
-        )
+        .map((link) => {
+          const url = safeUrl(link.url);
+
+          return `
+              <a class="shortcut card"
+                 href="${escapeHtml(url)}"
+                 target="_blank"
+                 rel="noopener noreferrer">
+
+                <span class="shortcut-icon">
+                  <img
+                    src="${getTargetIcon(url)}"
+                    alt=""
+                    loading="lazy"
+                  >
+                </span>
+
+                <span>${escapeHtml(link.name)}</span>
+              </a>
+            `;
+        })
         .join("")
-    : `<div class="empty">No shortcuts yet.</div>`;
+    : `<div class="empty">No shortcuts yet. Click Customize to add one.</div>`;
 }
 
 function setMode(mode) {

@@ -260,48 +260,54 @@ h1 {
 .footer-link:hover {
   color: var(--text);
 }
+.shortcuts-grid {
+  max-width: auto;
+  display: grid;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 2px 1px 5px;
+  scrollbar-width: thin;
+}
 .horizontal-list {
   display: flex;
   gap: 9px;
   overflow-x: auto;
   padding: 2px 1px 5px;
   scrollbar-width: thin;
+  justify-content: center;
 }
 .shortcut {
-  min-width: 150px;
+  min-width: 60px;
   height: 56px;
   padding: 0 13px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   color: var(--text);
   text-decoration: none;
   transition: 0.15s ease;
 }
 .shortcut:hover,
 .tool:hover {
-  box-shadow: 0 0px 18px rgba(23, 147, 209, 0.3);
+  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
 }
-.shortcut-icon,
-.tool-icon {
-  width: 29px;
-  height: 29px;
-  display: grid;
-  place-items: center;
-  border-radius: 7px;
-  background: rgba(23, 147, 209, 0.3);
-  color: var(--cyan);
-  font-size: 18px;
-  font-weight: 800;
-  flex: 0 0 auto;
+.shortcut-icon {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
-.arrow {
-  margin-left: auto;
-  color: var(--muted);
+
+.shortcut-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 9px;
 }
 .tool {
