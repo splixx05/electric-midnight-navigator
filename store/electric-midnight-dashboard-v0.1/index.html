@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="assets/favicon16.png"
+    />
+    <!-- <link -->
+    <!--   rel="icon" -->
+    <!--   type="image/png" -->
+    <!--   sizes="32x32" -->
+    <!--   href="assets/favicon32.png" -->
+    <!-- /> -->
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1 id="greeting">Good evening.</h1>
+        </div>
+        <div class="clock">
+          <div id="time">00:00</div>
+          <div id="date">Loading...</div>
+        </div>
+      </header>
+
+      <section class="search card">
+        <span class="search-icon">⌕</span>
+        <input
+          id="search"
+          autofocus
+          autocomplete="off"
+          placeholder="Search the web or type a shortcut…"
+        />
+        <kbd>Enter</kbd>
+      </section>
+
+      <section id="groups" class="groups"></section>
+
+      <section class="bottom-grid">
+        <article class="card quote">
+          <div class="eyebrow">COMMAND CENTER</div>
+          <p id="status">Ready.</p>
+          <small>Type <b>/</b> to focus search · <b>Enter</b> to open</small>
+        </article>
+        <article class="card">
+          <div class="eyebrow">TODAY</div>
+          <div class="todo-row">
+            <span class="dot"></span><span>Connect Jira / Calendar later</span>
+          </div>
+          <div class="todo-row">
+            <span class="dot"></span
+            ><span>Add your real links in <code>config.js</code></span>
+          </div>
+        </article>
+      </section>
+    </main>
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Electric Midnight Dashboard",
+  "version": "0.2.0",
+  "description": "A personalized command center for Chrome.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": ["storage", "tabs"]
+}

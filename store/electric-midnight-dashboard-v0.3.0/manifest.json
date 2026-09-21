@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "EM Dashboard",
+  "version": "0.3.0",
+  "description": "A command center for Chrome.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "options_page": "options.html",
+  "permissions": ["tabs", "storage"]
+}
