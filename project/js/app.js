@@ -3,13 +3,12 @@ const $ = (s) => document.querySelector(s);
 const state = {
   mode: "dashboard",
   shortcuts: [],
-  tools: [],
+  apps: [],
   modes: {
     dashboard: { label: "Dashboard", icon: "󰘳" },
     confluence: { label: "Confluence", icon: "" },
     bookmarks: { label: "Bookmarks", icon: "" },
     gdrive: { label: "G-Drive", icon: "" },
-    web: { label: "Web", icon: "" },
   },
 };
 
@@ -31,37 +30,46 @@ function safeUrl(url) {
   }
 }
 
+function getTargetIcon(url) {
+  const faviconUrl = new URL(chrome.runtime.getURL("_favicon/"));
+
+  faviconUrl.searchParams.set("pageUrl", url);
+  faviconUrl.searchParams.set("size", "32");
+
+  return faviconUrl.toString();
+}
+
 function renderShortcuts() {
   $("#shortcuts").innerHTML = state.shortcuts.length
     ? state.shortcuts
-        .map(
-          (link) => `
-      <a class="shortcut card" href="${escapeHtml(safeUrl(link.url))}" target="_blank" rel="noopener noreferrer">
-        <span class="shortcut-icon">${escapeHtml(link.icon || "↗")}</span>
-        <span>${escapeHtml(link.name)}</span><span class="arrow">↗</span>
-      </a>`,
-        )
+        .map((link) => {
+          const url = safeUrl(link.url);
+          return `
+              <a class="shortcut card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+                <span class="shortcut-icon">
+                  <img src="${getTargetIcon(url)}" alt="" loading="lazy" > </span>
+                <span>${escapeHtml(link.name)}</span>
+              </a>
+            `;
+        })
         .join("")
     : `<div class="empty">No shortcuts yet. Click Customize to add one.</div>`;
 }
 
-function renderTools() {
-  $("#tools").innerHTML = state.tools.length
-    ? state.tools
-        .slice(0, 4)
-        .map(
-          (tool) => `
-      <a class="tool card" href="${escapeHtml(safeUrl(tool.url))}" target="_blank" rel="noopener noreferrer">
-        <span class="tool-icon">${escapeHtml(tool.icon || "↗")}</span>
-        <span class="tool-copy">
-          <b>${escapeHtml(tool.name)}</b>
-          <small>${escapeHtml(tool.description || "")}</small>
-        </span>
-        <span class="arrow">↗</span>
-      </a>`,
-        )
+function renderApps() {
+  $("#apps").innerHTML = state.apps.length
+    ? state.apps
+        .map((app) => {
+          const url = safeUrl(app.url);
+          return `
+            <a class="app card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+              <span class="app-icon"> <img src="${getTargetIcon(url)}" alt="" loading="lazy"> </span>
+              <span class="app-copy"> <b>${escapeHtml(app.name)}</b> </span>
+            </a>
+          `;
+        })
         .join("")
-    : `<div class="empty">No tools configured.</div>`;
+    : `<div class="empty">No apps configured.</div>`;
 }
 
 function renderWidget(id, items, calendar = false) {
@@ -108,7 +116,7 @@ function openUrl(url) {
 
 function dashboardMatches(query) {
   const q = query.toLowerCase();
-  return [...state.shortcuts, ...state.tools]
+  return [...state.shortcuts, ...state.apps]
     .filter((item) => item.name.toLowerCase().includes(q))
     .filter(
       (item, index, arr) => arr.findIndex((x) => x.url === item.url) === index,
@@ -134,7 +142,7 @@ function renderSearchResults(query) {
       </button>`,
         )
         .join("")
-    : `<div class="empty">No matching shortcuts or tools.</div>`;
+    : `<div class="empty">No matching shortcuts or apps.</div>`;
   box.classList.remove("hidden");
   box.querySelectorAll("[data-result]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -231,16 +239,16 @@ function executeCommand(id) {
 async function loadUserData() {
   const stored = await chrome.storage.local.get({
     shortcuts: null,
-    tools: null,
+    apps: null,
   });
 
   state.shortcuts = stored.shortcuts ?? DASHBOARD.defaults.shortcuts;
-  state.tools = stored.tools ?? DASHBOARD.defaults.tools;
+  state.apps = stored.apps ?? DASHBOARD.defaults.apps;
 
-  if (stored.shortcuts === null || stored.tools === null) {
+  if (stored.shortcuts === null || stored.apps === null) {
     await chrome.storage.local.set({
       shortcuts: state.shortcuts,
-      tools: state.tools,
+      apps: state.apps,
     });
   }
 }
@@ -365,7 +373,7 @@ $("#customize-chrome").addEventListener("click", () =>
 (async function init() {
   await loadUserData();
   renderShortcuts();
-  renderTools();
+  renderApps();
   renderWidget("#jira-notifications", DASHBOARD.widgets.jiraNotifications);
   renderWidget("#jira-overdue", DASHBOARD.widgets.jiraOverdue);
 })();

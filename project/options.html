@@ -29,18 +29,18 @@
       <section class="panel">
         <div class="panel-head">
           <div>
-            <div class="eyebrow">Tools</div>
+            <div class="eyebrow">Apps</div>
             <p class="hint">
               The first four tools appear as cards on the dashboard.
             </p>
           </div>
-          <button id="add-tool" class="primary">＋ Add tool</button>
+          <button id="add-app" class="primary">＋ Add app</button>
         </div>
-        <div id="tools" class="editor-list"></div>
+        <div id="apps" class="editor-list"></div>
       </section>
 
       <footer>
-        <span>Electric Midnight - Made with </span>
+        <span>Electric Midnight Navigator - Made with </span>
         <button id="reset" class="danger">Reset to defaults</button>
         <span id="saved" class="saved">Saved</span>
       </footer>
@@ -49,7 +49,6 @@
     <template id="item-template">
       <div class="editor-row">
         <button class="drag" title="Drag to reorder">☷</button>
-        <input class="icon" maxlength="2" aria-label="Icon" />
         <input class="name" placeholder="Name" aria-label="Name" />
         <input class="url" placeholder="https://…" aria-label="URL" />
         <input

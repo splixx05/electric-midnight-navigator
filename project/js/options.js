@@ -18,7 +18,7 @@ async function load() {
   shortcuts = data.shortcuts;
   apps = data.apps;
   render("shortcuts", shortcuts, "shortcut");
-  render("apps", apps, "tool");
+  render("apps", apps, "app");
 }
 
 function render(containerId, items, type) {
@@ -28,14 +28,8 @@ function render(containerId, items, type) {
       (item, index) => `
     <div class="editor-row" draggable="true" data-index="${index}">
       <button class="drag" title="Drag to reorder">☷</button>
-      <input class="icon" maxlength="2" value="${esc(item.icon || "↗")}" aria-label="Icon">
       <input class="name" value="${esc(item.name)}" placeholder="Name" aria-label="Name">
       <input class="url" value="${esc(item.url)}" placeholder="https://…" aria-label="URL">
-      ${
-        type === "tool"
-          ? `<input class="description" value="${esc(item.description || "")}" placeholder="Description" aria-label="Description">`
-          : `<span class="description-spacer"></span>`
-      }
       <button class="delete" title="Delete">×</button>
     </div>`,
     )
@@ -69,15 +63,11 @@ function render(containerId, items, type) {
   });
 }
 
-function sync(containerId, items, type) {
+function sync(containerId, items) {
   const rows = [...document.querySelectorAll(`#${containerId} .editor-row`)];
   const updated = rows.map((row) => ({
     name: row.querySelector(".name").value.trim(),
-    icon: row.querySelector(".icon").value.trim() || "↗",
     url: row.querySelector(".url").value.trim(),
-    ...(type === "tool"
-      ? { description: row.querySelector(".description").value.trim() }
-      : {}),
   }));
   items.splice(0, items.length, ...updated);
   save();
@@ -98,13 +88,13 @@ function saveAndRender(containerId, items, type) {
 function add(type) {
   const items = type === "shortcut" ? shortcuts : apps;
   items.push(
-    type === "tool"
+    type === "app"
       ? {
           url: "https://",
         }
       : { name: "New shortcut", url: "https://" },
   );
-  saveAndRender(type === "tool" ? "apps" : "shortcuts", items, type);
+  saveAndRender(type === "app" ? "apps" : "shortcuts", items, type);
 }
 
 $("#back-to-main").addEventListener("click", () => {
@@ -112,7 +102,7 @@ $("#back-to-main").addEventListener("click", () => {
 });
 
 $("#add-shortcut").addEventListener("click", () => add("shortcut"));
-$("#add-tool").addEventListener("click", () => add("tool"));
+$("#add-app").addEventListener("click", () => add("app"));
 
 $("#reset").addEventListener("click", async () => {
   if (!confirm("Reset shortcuts and apps to the built-in defaults?")) return;
@@ -120,7 +110,7 @@ $("#reset").addEventListener("click", async () => {
   apps = structuredClone(DASHBOARD.defaults.apps);
   await save();
   render("shortcuts", shortcuts, "shortcut");
-  render("apps", apps, "tool");
+  render("apps", apps, "app");
 });
 
 load();

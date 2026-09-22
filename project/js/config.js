@@ -20,7 +20,7 @@ const DASHBOARD = {
         name: "Salesforce",
         url: "https://bexio.my.salesforce.com/",
       },
-      { name: "AirCall", icon: "", url: "https://dashboard.aircall.io/home" },
+      { name: "AirCall", url: "https://dashboard.aircall.io/home" },
       {
         name: "Helpcenter",
         url: "https://help.bexio.com/s/?language=en_US",
@@ -30,16 +30,16 @@ const DASHBOARD = {
     ],
     apps: [
       {
+        name: "Gmail",
         url: "https://mail.google.com/",
       },
       {
+        name: "G-Calendar",
         url: "https://calendar.google.com/",
       },
       {
+        name: "G-Drive",
         url: "https://drive.google.com/",
-      },
-      {
-        url: "https://login.personio.com/u/login/identifier?state=hqFo2SBaS25Rb1lLbW00WTd4QkRvYzcwcGtLNGIzSXZOMEVrUqFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIGdXUUxoazNRMW9uY0xMNFlBTzAwYWtROC1MUUo2aUVZo2NpZNkgR2RLMUl3anFKNW8zN0piYmJqMzFCU2sxUGRMTlV1UDalb3JnaWS0b3JnX2h2empJRUE4TzNONTlrd3Gnb3JnbmFtZahiZXhpby1hZw",
       },
     ],
   },

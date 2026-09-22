@@ -278,14 +278,13 @@ h1 {
   transition: 0.15s ease;
 }
 .shortcut:hover,
-.tool:hover {
+.app:hover {
   transform: translateY(-2px);
   background: var(--hover);
   border-color: rgba(23, 147, 209, 0.5);
   box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
 }
-.shortcut-icon,
-.tool-icon {
+.shortcut-icon {
   width: 29px;
   height: 29px;
   display: grid;
@@ -303,11 +302,11 @@ h1 {
 }
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 9px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 13px;
 }
-.tool {
-  min-height: 82px;
+.app {
+  min-height: auto;
   padding: 14px;
   display: flex;
   align-items: center;
@@ -316,18 +315,18 @@ h1 {
   text-decoration: none;
   transition: 0.15s ease;
 }
-.tool-icon {
+.app-icon {
   width: 34px;
   height: 34px;
 }
-.tool-copy {
+.app-copy {
   min-width: 0;
 }
-.tool-copy b {
+.app-copy b {
   display: block;
   font-size: 12px;
 }
-.tool-copy small {
+.app-copy small {
   display: block;
   color: var(--muted);
   font-size: 10px;
@@ -413,21 +412,6 @@ h1 {
   color: var(--cyan);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-}
-.quote {
-  max-width: 550px;
-  text-align: right;
-  padding-top: 2px;
-}
-.quote-text {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--fg);
-}
-.quote-author {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 3px;
 }
 .hr {
   border: 1px solid rgba(23, 147, 209, 0.3);

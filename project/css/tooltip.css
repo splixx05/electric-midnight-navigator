@@ -1,0 +1,51 @@
+:root {
+  --cyan: #1793d1;
+  --cyan-muted: rgba(23, 147, 209, 0.3);
+  --violet: #9a63ff;
+  --fg: #7898c7;
+  --text: #b4c9ff;
+  --muted: #4a6070;
+  --bg: #071321;
+  --panel: #182749;
+  --panel2: rgba(24, 31, 64, 0.3);
+  --border: #283457;
+  --hover: #182749;
+  --border-radius: 21px;
+}
+@font-face {
+  font-family: "Roboto-Regular";
+  src: url("../fonts/Roboto-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(80% + 8px);
+  transform: translateX(-20%);
+
+  padding: 6px 9px;
+  border-radius: var(--border-radius);
+
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--fg);
+
+  font-family: Roboto-Regular;
+  font-size: 13px;
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+}

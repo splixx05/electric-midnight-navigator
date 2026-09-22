@@ -44,27 +44,31 @@ function renderShortcuts() {
     ? state.shortcuts
         .map((link) => {
           const url = safeUrl(link.url);
-
           return `
-              <a class="shortcut card"
-                 href="${escapeHtml(url)}"
-                 target="_blank"
-                 rel="noopener noreferrer">
-
+              <a class="shortcut card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
                 <span class="shortcut-icon">
-                  <img
-                    src="${getTargetIcon(url)}"
-                    alt=""
-                    loading="lazy"
-                  >
-                </span>
-
+                  <img src="${getTargetIcon(url)}" alt="" loading="lazy" > </span>
                 <span>${escapeHtml(link.name)}</span>
               </a>
             `;
         })
         .join("")
     : `<div class="empty">No shortcuts yet. Click Customize to add one.</div>`;
+}
+
+function renderApps() {
+  $("#apps").innerHTML = state.apps.length
+    ? state.apps
+        .map((app) => {
+          const url = safeUrl(app.url);
+          return `
+            <a class="app" href="${escapeHtml(url)}" data-tooltip="${escapeHtml(app.name)}" target="_blank" rel="noopener noreferrer">
+              <span class="app-icon"> <img src="${getTargetIcon(url)}" alt="" loading="lazy"> </span>
+            </a>
+          `;
+        })
+        .join("")
+    : `<div class="empty">No apps configured.</div>`;
 }
 
 function setMode(mode) {
@@ -283,42 +287,6 @@ document.addEventListener("keydown", (e) => {
     openPalette();
   }
 });
-// tool section in the header //
-$("#notify").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://mail.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#gmail").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://mail.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#gcal").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://calendar.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#gdrive").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://drive.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#personio").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://login.personio.com/u/login/identifier?state=hqFo2SBaS25Rb1lLbW00WTd4QkRvYzcwcGtLNGIzSXZOMEVrUqFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIGdXUUxoazNRMW9uY0xMNFlBTzAwYWtROC1MUUo2aUVZo2NpZNkgR2RLMUl3anFKNW8zN0piYmJqMzFCU2sxUGRMTlV1UDalb3JnaWS0b3JnX2h2empJRUE4TzNONTlrd3Gnb3JnbmFtZahiZXhpby1hZw",
-    width: 1800,
-    height: 1200,
-  }),
-);
 $("#expand").addEventListener("click", () => {
   window.location.href = chrome.runtime.getURL("dashboard.html");
 });
@@ -335,4 +303,11 @@ $("#customize-chrome").addEventListener("click", () =>
 (async function init() {
   await loadUserData();
   renderShortcuts();
+  renderApps();
 })();
+
+fetch("../lib/tasks.md")
+  .then((response) => response.text())
+  .then((markdown) => {
+    document.getElementById("content").textContent = markdown;
+  });

@@ -95,7 +95,7 @@ h1 {
 .eyebrow {
   font-family: "Syncopate-Bold", sans-serif;
   color: var(--cyan);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.19em;
 }
@@ -106,6 +106,14 @@ h1 {
   margin-bottom: 13px;
   margin-top: 63px;
   margin-left: 33px;
+}
+.content {
+  margin-top: 32px;
+  font-family: "Roboto-Regular";
+  font-size: 16px;
+}
+#content {
+  white-space: pre-wrap;
 }
 .search-wrap {
   position: relative;
@@ -191,7 +199,7 @@ h1 {
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
 }
 .card:hover {
-  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
+  box-shadow: 0 2px 18px rgba(23, 147, 209, 0.3);
 }
 .cards {
   display: grid;
@@ -200,14 +208,14 @@ h1 {
   gap: 12px;
 }
 .cards,
+.apps,
 .shortcuts {
   margin: 60px 30px 60px 30px;
 }
 
 .card-big {
   min-height: 450px;
-  grid-column: 2;
-  grid-row: 1 / 3;
+  padding: 20px;
 }
 .ghost,
 .footer-link {
@@ -226,13 +234,43 @@ h1 {
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 9px;
 }
-.horizontal-list {
-  display: flex;
+.apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 9px;
-  overflow-x: auto;
-  padding: 2px 1px 5px;
-  scrollbar-width: thin;
-  justify-content: center;
+  align-items: stretch;
+}
+
+.app {
+  min-height: auto;
+  max-width: 32px;
+  padding: 14px;
+  display: flex;
+  align-items: start;
+  gap: 11px;
+  color: var(--text);
+  text-decoration: none;
+  transition: 0.15s ease;
+}
+.app-icon {
+  width: 100px;
+  height: 100px;
+}
+.app-copy {
+  min-width: 0;
+}
+.app-copy b {
+  display: block;
+  font-size: 12px;
+}
+.app-copy small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .shortcut {
   min-width: 60px;
@@ -245,9 +283,13 @@ h1 {
   text-decoration: none;
   transition: 0.15s ease;
 }
-.shortcut:hover,
-.tool:hover {
-  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
+.app img:hover {
+  box-shadow: 0 12px 48px rgba(23, 147, 209, 0.5);
+  transform: translateY(-2px);
+  transition: 0.15s ease;
+}
+.shortcut:hover {
+  box-shadow: 0 2px 18px rgba(23, 147, 209, 0.3);
 }
 .shortcut-icon {
   width: 28px;
@@ -257,7 +299,6 @@ h1 {
   justify-content: center;
   flex-shrink: 0;
 }
-
 .shortcut-icon img {
   width: 24px;
   height: 24px;
@@ -277,7 +318,7 @@ h1 {
   min-height: 430px;
 }
 .widget:hover {
-  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
+  box-shadow: 0 2px 18px rgba(23, 147, 209, 0.3);
 }
 .widget-head {
   display: flex;
@@ -300,21 +341,6 @@ h1 {
   color: var(--cyan);
   font-size: 12px;
   font-variant-numeric: tabular-nums;
-}
-.quote {
-  max-width: 550px;
-  text-align: right;
-  padding-top: 2px;
-}
-.quote-text {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--fg);
-}
-.quote-author {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 3px;
 }
 .hr {
   border: 1px solid rgba(23, 147, 209, 0.3);

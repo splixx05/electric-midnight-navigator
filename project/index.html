@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>New Tab</title>
     <link rel="stylesheet" href="css/newtab.css" />
+    <link rel="stylesheet" href="css/tooltip.css" />
   </head>
   <body>
     <main class="shell">
@@ -13,13 +14,15 @@
           <h1 id="greeting">hello Patrick</h1>
         </div>
         <div>
-          <span id="notify" class="quick-access"></span>
-          <span id="gmail" class="quick-access"></span>
-          <span id="gcal" class="quick-access"></span>
-          <span id="gdrive" class="quick-access"></span>
-          <span id="personio" class="quick-access"></span>
-          <span id="expand" class="quick-access">󰨝</span>
-          <span id="options" class="quick-access"></span>
+          <span id="notify" class="quick-access" data-tooltip="Notification"
+            ></span
+          >
+          <span id="expand" class="quick-access" data-tooltip="Dashboard"
+            >󰨝</span
+          >
+          <span id="options" class="quick-access" data-tooltip="Options"
+            ></span
+          >
         </div>
       </section>
 
@@ -42,12 +45,12 @@
       </section>
 
       <section class="apps">
-        <div class="card"></div>
-        <div class="card"></div>
+        <div id="apps" class="shortcuts-grid"></div>
         <div class="card card-big">
           <div class="widget-head">
             <div>
-              <div class="eyebrow">Jira</div>
+              <div class="eyebrow">Tasks</div>
+              <pre id="content" class="content"></pre>
             </div>
           </div>
         </div>
