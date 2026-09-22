@@ -81,7 +81,7 @@ h1 {
   margin: 7px 0 0;
 }
 .shell {
-  width: min(1280px, calc(100% - 56px));
+  width: min(980px, calc(100% - 56px));
   margin: auto;
   padding: 42px 0 28px;
 }
@@ -91,6 +91,7 @@ h1 {
   justify-content: space-between;
   gap: 40px;
   margin-bottom: 22px;
+  margin-top: 25px;
 }
 .eyebrow {
   font-family: "Syncopate-Bold", sans-serif;
@@ -214,7 +215,7 @@ h1 {
 }
 
 .card-big {
-  min-height: 450px;
+  min-height: 250px;
   padding: 20px;
 }
 .ghost,
@@ -231,7 +232,12 @@ h1 {
 }
 .shortcuts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 9px;
+}
+.apps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
   gap: 9px;
 }
 .apps {
@@ -242,12 +248,12 @@ h1 {
 }
 
 .app {
-  min-height: auto;
-  max-width: 32px;
+  max-height: 32px;
+  max-width: 12px;
   padding: 14px;
   display: flex;
   align-items: start;
-  gap: 11px;
+  gap: 13px;
   color: var(--text);
   text-decoration: none;
   transition: 0.15s ease;

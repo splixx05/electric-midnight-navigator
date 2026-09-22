@@ -41,6 +41,46 @@ const DASHBOARD = {
         name: "G-Drive",
         url: "https://drive.google.com/",
       },
+      {
+        name: "G-Docs",
+        url: "https://docs.google.com/document/u/0/?tgif=d",
+      },
+      {
+        name: "G-Sheets",
+        url: "https://docs.google.com/spreadsheets/u/0/?tgif=d",
+      },
+      {
+        name: "G-Slides",
+        url: "https://docs.google.com/presentation/u/0/?tgif=d",
+      },
+      {
+        name: "AirCall",
+        url: "https://dashboard.aircall.io/home",
+      },
+      {
+        name: "Gemini",
+        url: "https://gemini.google.com/app",
+      },
+      {
+        name: "G-Notes",
+        url: "https://notebook.google.com/?pli=1",
+      },
+      {
+        name: "G-Meet",
+        url: "https://meet.google.com/home?lfhs=2",
+      },
+      {
+        name: "G-Tasks",
+        url: "https://tasks.google.com/tasks/",
+      },
+      {
+        name: "Personio",
+        url: "https://login.personio.com/u/login/identifier?state=hqFo2SBDNVlPdW93blB1YUJZbnR5VGxfU1VxUnhYU3BQMVZuWqFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIF9OcDVZR3VZTWZtU0lQbXI0ZEw2dndBYjhrVnU2d1Nqo2NpZNkgR2RLMUl3anFKNW8zN0piYmJqMzFCU2sxUGRMTlV1UDalb3JnaWS0b3JnX2h2empJRUE4TzNONTlrd3Gnb3JnbmFtZahiZXhpby1hZw",
+      },
+      {
+        name: "YouTube",
+        url: "https://www.youtube.com/",
+      },
     ],
   },
 

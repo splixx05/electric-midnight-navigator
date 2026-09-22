@@ -113,7 +113,6 @@ function renderSearchResults(query) {
         .map(
           (item, i) => `
       <button class="search-result" data-result="${i}">
-        <span class="shortcut-icon">${escapeHtml(item.icon || "↗")}</span>
         <span><b>${escapeHtml(item.name)}</b></span>
         <span class="arrow">↗</span>
       </button>`,
