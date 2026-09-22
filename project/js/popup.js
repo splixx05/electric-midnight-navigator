@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s);
 const state = {
   mode: "dashboard",
   shortcuts: [],
-  tools: [],
+  apps: [],
   modes: {
     dashboard: { label: "Dashboard", icon: "󰘳" },
     confluence: { label: "Confluence", icon: "" },
@@ -89,7 +89,7 @@ function openUrl(url) {
 
 function dashboardMatches(query) {
   const q = query.toLowerCase();
-  return [...state.shortcuts, ...state.tools]
+  return [...state.shortcuts, ...state.apps]
     .filter((item) => item.name.toLowerCase().includes(q))
     .filter(
       (item, index, arr) => arr.findIndex((x) => x.url === item.url) === index,
@@ -115,7 +115,7 @@ function renderSearchResults(query) {
       </button>`,
         )
         .join("")
-    : `<div class="empty">No matching shortcuts or tools.</div>`;
+    : `<div class="empty">No matching shortcuts or apps.</div>`;
   box.classList.remove("hidden");
   box.querySelectorAll("[data-result]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -212,16 +212,16 @@ function executeCommand(id) {
 async function loadUserData() {
   const stored = await chrome.storage.local.get({
     shortcuts: null,
-    tools: null,
+    apps: null,
   });
 
   state.shortcuts = stored.shortcuts ?? DASHBOARD.defaults.shortcuts;
-  state.tools = stored.tools ?? DASHBOARD.defaults.tools;
+  state.apps = stored.apps ?? DASHBOARD.defaults.apps;
 
-  if (stored.shortcuts === null || stored.tools === null) {
+  if (stored.shortcuts === null || stored.apps === null) {
     await chrome.storage.local.set({
       shortcuts: state.shortcuts,
-      tools: state.tools,
+      apps: state.apps,
     });
   }
 }
@@ -287,34 +287,6 @@ document.addEventListener("keydown", (e) => {
 $("#notify").addEventListener("click", () =>
   chrome.windows.create({
     url: "https://mail.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#gmail").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://mail.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#gcal").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://calendar.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#gdrive").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://drive.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#personio").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://login.personio.com/u/login/identifier?state=hqFo2SBaS25Rb1lLbW00WTd4QkRvYzcwcGtLNGIzSXZOMEVrUqFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIGdXUUxoazNRMW9uY0xMNFlBTzAwYWtROC1MUUo2aUVZo2NpZNkgR2RLMUl3anFKNW8zN0piYmJqMzFCU2sxUGRMTlV1UDalb3JnaWS0b3JnX2h2empJRUE4TzNONTlrd3Gnb3JnbmFtZahiZXhpby1hZw",
     width: 1800,
     height: 1200,
   }),

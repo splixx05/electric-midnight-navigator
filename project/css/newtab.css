@@ -96,6 +96,7 @@ h1 {
 .eyebrow {
   font-family: "Syncopate-Bold", sans-serif;
   color: var(--cyan);
+  padding: 10px;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.19em;
@@ -105,7 +106,7 @@ h1 {
   align-items: start;
   justify-content: space-between;
   margin-bottom: 13px;
-  margin-top: 63px;
+  margin-top: 33px;
   margin-left: 33px;
 }
 .content {
@@ -232,7 +233,7 @@ h1 {
 }
 .shortcuts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 9px;
 }
 .apps-grid {
@@ -243,7 +244,7 @@ h1 {
 .apps {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: 40px;
   align-items: stretch;
 }
 
@@ -279,7 +280,7 @@ h1 {
   text-overflow: ellipsis;
 }
 .shortcut {
-  min-width: 60px;
+  min-width: auto;
   height: 56px;
   padding: 0 13px;
   display: flex;

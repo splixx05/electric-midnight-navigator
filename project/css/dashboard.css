@@ -267,7 +267,7 @@ h1 {
   scrollbar-width: thin;
 }
 .shortcut {
-  min-width: 150px;
+  min-width: auto;
   height: 56px;
   padding: 0 13px;
   display: flex;
@@ -289,9 +289,6 @@ h1 {
   height: 29px;
   display: grid;
   place-items: center;
-  border-radius: 7px;
-  background: rgba(23, 147, 209, 0.3);
-  color: var(--cyan);
   font-size: 18px;
   font-weight: 800;
   flex: 0 0 auto;

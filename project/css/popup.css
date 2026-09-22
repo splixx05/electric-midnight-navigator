@@ -76,6 +76,7 @@ input {
   justify-content: space-between;
   gap: 40px;
   margin-bottom: 22px;
+  text-align: right;
 }
 .eyebrow {
   font-family: "Syncopate-Bold", sans-serif;
@@ -117,8 +118,12 @@ h1 {
   box-shadow: 0 0 0 1px rgba(23, 147, 209, 1);
 }
 .search-icon {
-  font-size: 25px;
+  font-size: 32px;
   color: var(--cyan);
+}
+.hr {
+  border: 1px solid rgba(23, 147, 209, 0.3);
+  margin-bottom: 25px;
 }
 .search input {
   min-width: 350px;
@@ -355,11 +360,6 @@ h1 {
   display: grid;
   gap: 14px;
 }
-.hr {
-  border-top: 1px solid var(--border);
-  margin-bottom: 10px;
-  border-color: #101322;
-}
 .footer {
   display: flex;
   align-items: center;
@@ -437,9 +437,8 @@ kbd {
   color: var(--fg);
 }
 .quick-access:hover {
-  color: var(--text);
+  color: var(--cyan);
   transition: 0.15s ease-in;
-  transform: translateY(-12px);
   cursor: pointer;
 }
 
