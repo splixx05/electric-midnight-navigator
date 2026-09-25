@@ -1,40 +1,9 @@
-:root {
-  --cyan: #1793d1;
-  --cyan-muted: rgba(23, 147, 209, 0.3);
-  --violet: #9a63ff;
-  --fg: #7898c7;
-  --text: #b4c9ff;
-  --muted: #4a6070;
-  --bg: #071321;
-  --panel: #182749;
-  --panel2: rgba(24, 31, 64, 0.3);
-  --border: #283457;
-  --hover: #182749;
-  --border-radius: 21px;
-}
+@import url("./comp/fonts.css");
+@import url("./comp/var.css");
+@import url("./comp/tooltip.css");
+
 * {
   box-sizing: border-box;
-}
-@font-face {
-  font-family: "Syncopate-Bold";
-  src: url("../fonts/Syncopate-Bold.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Roboto-Regular";
-  src: url("../fonts/Roboto-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrainsMonoNerdFont-Medium";
-  src: url("../fonts/JetBrainsMonoNerdFont-Medium.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
 }
 
 body {
@@ -53,15 +22,14 @@ body {
       transparent 25rem
     ),
     var(--bg);
-  font-family:
-    Roboto-Regular, JetBrainsMonoNerdFont-Medium, system-ui, sans-serif;
+  font-family: "Roboto-Regular", system-ui, sans-serif;
   font-size: 15px;
 }
 
 h1,
 h2,
 h3 {
-  font-family: Syncopate, system-ui, sans-serif;
+  font-family: "Syncopate-bold", system-ui, sans-serif;
 }
 
 code,
@@ -75,7 +43,6 @@ input {
   color: inherit;
 }
 h1 {
-  font-family: "Syncopate-Bold", sans-serif;
   font-size: 28px;
   letter-spacing: -0.025em;
   margin: 7px 0 0;
@@ -442,6 +409,7 @@ kbd {
 .header,
 .shortcut,
 .card,
+.app,
 .quick-access {
   animation: fade-in 0.7s ease-out;
 }

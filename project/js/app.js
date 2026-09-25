@@ -62,9 +62,8 @@ function renderApps() {
         .map((app) => {
           const url = safeUrl(app.url);
           return `
-            <a class="app card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+            <a class="app" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
               <span class="app-icon"> <img src="${getTargetIcon(url)}" alt="" loading="lazy"> </span>
-              <span class="app-copy"> <b>${escapeHtml(app.name)}</b> </span>
             </a>
           `;
         })
@@ -93,9 +92,6 @@ function renderWidget(id, items, calendar = false) {
 function setMode(mode) {
   state.mode = mode;
   const m = state.modes[mode];
-  $("#mode-icon").textContent = m.icon;
-  $("#mode-label").textContent = m.label;
-  $("#mode-menu").classList.add("hidden");
   $("#search-results").classList.add("hidden");
   $("#search").placeholder =
     mode === "dashboard"
@@ -152,30 +148,30 @@ function renderSearchResults(query) {
   });
 }
 
-function submitSearch() {
-  const q = $("#search").value.trim();
-  if (!q) return;
-
-  if (state.mode === "dashboard") {
-    const matches = dashboardMatches(q);
-    if (matches[0]) {
-      openUrl(matches[0].url);
-      return;
-    }
-    return;
-  }
-
-  let target;
-  if (state.mode === "confluence")
-    target = DASHBOARD.search.confluence.url + encodeURIComponent(q);
-  else if (state.mode === "bookmarks")
-    target = DASHBOARD.search.bookmarks + encodeURIComponent(q);
-  else if (state.mode === "gdrive")
-    target = DASHBOARD.search.gdrive + encodeURIComponent(q);
-  else target = DASHBOARD.search.web + encodeURIComponent(q);
-
-  openUrl(target);
-}
+// function submitSearch() {
+//   const q = $("#search").value.trim();
+//   if (!q) return;
+//
+//   if (state.mode === "dashboard") {
+//     const matches = dashboardMatches(q);
+//     if (matches[0]) {
+//       openUrl(matches[0].url);
+//       return;
+//     }
+//     return;
+//   }
+//
+//   let target;
+//   if (state.mode === "confluence")
+//     target = DASHBOARD.search.confluence.url + encodeURIComponent(q);
+//   else if (state.mode === "bookmarks")
+//     target = DASHBOARD.search.bookmarks + encodeURIComponent(q);
+//   else if (state.mode === "gdrive")
+//     target = DASHBOARD.search.gdrive + encodeURIComponent(q);
+//   else target = DASHBOARD.search.web + encodeURIComponent(q);
+//
+//   openUrl(target);
+// }
 
 function openPalette() {
   $("#palette").classList.remove("hidden");
@@ -253,14 +249,6 @@ async function loadUserData() {
   }
 }
 
-$("#search-mode").addEventListener("click", (e) => {
-  e.stopPropagation();
-  $("#mode-menu").classList.toggle("hidden");
-  $("#search-results").classList.add("hidden");
-});
-
-$("#search-submit").addEventListener("click", submitSearch);
-
 $("#search").addEventListener("input", (e) =>
   renderSearchResults(e.target.value),
 );
@@ -275,15 +263,8 @@ $("#search").addEventListener("keydown", (e) => {
   }
 });
 
-document
-  .querySelectorAll("#mode-menu button")
-  .forEach((btn) =>
-    btn.addEventListener("click", () => setMode(btn.dataset.mode)),
-  );
-
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".search-wrap")) {
-    $("#mode-menu").classList.add("hidden");
     $("#search-results").classList.add("hidden");
   }
 });
@@ -320,10 +301,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 // tool section in the header //
-$("#expand").addEventListener("click", () => {
-  window.location.href = "dashboard.html";
-});
-$("#edit-shortcuts").addEventListener("click", () => {
+$("#options").addEventListener("click", () => {
   window.location.href = "options.html";
 });
 $("#notify").addEventListener("click", () =>
@@ -333,35 +311,6 @@ $("#notify").addEventListener("click", () =>
     height: 1200,
   }),
 );
-$("#gmail").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://mail.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#gcal").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://calendar.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#gdrive").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://drive.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
-$("#personio").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://login.personio.com/u/login/identifier?state=hqFo2SBaS25Rb1lLbW00WTd4QkRvYzcwcGtLNGIzSXZOMEVrUqFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIGdXUUxoazNRMW9uY0xMNFlBTzAwYWtROC1MUUo2aUVZo2NpZNkgR2RLMUl3anFKNW8zN0piYmJqMzFCU2sxUGRMTlV1UDalb3JnaWS0b3JnX2h2empJRUE4TzNONTlrd3Gnb3JnbmFtZahiZXhpby1hZw",
-    width: 1800,
-    height: 1200,
-  }),
-);
-
 // buttons in the footer //
 $("#settings").addEventListener("click", () =>
   chrome.tabs.create({ url: "chrome://extensions" }),
@@ -369,6 +318,44 @@ $("#settings").addEventListener("click", () =>
 $("#customize-chrome").addEventListener("click", () =>
   chrome.tabs.create({ url: "chrome://settings/appearance" }),
 );
+
+// Dashboard sidebar
+const sidebar = $("#sidebar");
+const sidebarToggle = $("#sidebar-toggle");
+
+function setSidebar(open) {
+  sidebar.classList.toggle("expanded", open);
+  sidebar.classList.toggle("collapsed", !open);
+  sidebarToggle.setAttribute("aria-expanded", String(open));
+  sidebarToggle.setAttribute(
+    "aria-label",
+    open ? "Close shortcuts and apps" : "Open shortcuts and apps",
+  );
+}
+
+sidebarToggle.addEventListener("click", () => {
+  setSidebar(!sidebar.classList.contains("expanded"));
+});
+
+document.querySelectorAll(".sidebar-head").forEach((button) => {
+  button.addEventListener("click", () => {
+    const panel = document.getElementById(button.dataset.target);
+    const open = button.getAttribute("aria-expanded") === "true";
+
+    button.setAttribute("aria-expanded", String(!open));
+    panel.classList.toggle("collapsed", open);
+
+    const chevron = button.querySelector(".sidebar-chevron");
+    if (chevron) chevron.textContent = open ? "⌄" : "⌃";
+  });
+});
+
+// Close the expanded rail with Escape, but don't interfere with the command palette.
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && sidebar.classList.contains("expanded")) {
+    setSidebar(false);
+  }
+});
 
 (async function init() {
   await loadUserData();

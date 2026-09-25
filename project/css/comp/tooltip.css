@@ -1,0 +1,29 @@
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  transform: translateX(-20%);
+
+  padding: 11px 15px;
+  border-radius: var(--border-radius);
+
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--fg);
+
+  font-family: "Roboto-Regular";
+  font-size: 15px;
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 0.75;
+}

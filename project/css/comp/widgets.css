@@ -1,0 +1,55 @@
+.widget-primary {
+  min-height: auto;
+  min-width: auto;
+}
+.widget {
+  padding: 17px;
+  min-height: auto;
+  min-width: auto;
+  gap: 13px;
+}
+.widget:hover {
+  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
+}
+.widget-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  margin-bottom: 13px;
+  margin-top: 13px;
+}
+.widget h2 {
+  font-size: 15px;
+  margin: 6px 0 0;
+}
+.widget-badge {
+  font-family: "JetBrainsMonoNerdFont-Medium", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.11em;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 4px 6px;
+  border-radius: 8px;
+}
+.widget-row {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid rgba(40, 51, 82, 0.55);
+}
+.widget-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.widget-row b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+.widget-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 3px;
+}

@@ -1,0 +1,71 @@
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.mode-button,
+.submit-button {
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  border-radius: 8px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  cursor: pointer;
+}
+.mode-button:hover,
+.submit-button:hover {
+  background: var(--hover);
+  border-color: rgba(23, 147, 209, 0.5);
+  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
+}
+.mode-button:focus,
+.submit-button:focus {
+  background: var(--hover);
+  border-color: var(--cyan);
+  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
+}
+.mode-button {
+  font-size: 13px;
+}
+.submit-button {
+  font-size: 18px;
+  color: var(--cyan);
+}
+.mode-menu {
+  position: absolute;
+  right: 48px;
+  top: 68px;
+  width: 245px;
+  padding: 0px;
+  z-index: 20;
+}
+.mode-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 0;
+  background: var(--panel2);
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+.mode-menu button:hover {
+  border: var(--hover);
+  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
+}
+.mode-menu b {
+  display: block;
+  font-size: 15px;
+}
+.mode-menu small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 2px;
+}
