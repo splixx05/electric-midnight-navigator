@@ -1,52 +1,8 @@
-@import url("./comp/fonts.css");
-@import url("./comp/var.css");
-@import url("./comp/tooltip.css");
+@import url("./root/fonts.css");
+@import url("./root/var.css");
+@import url("./root/tooltip.css");
+@import url("./root/body.css");
 
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--fg);
-  background:
-    radial-gradient(
-      circle at 95% 0%,
-      rgba(23, 147, 209, 0.1),
-      transparent 30rem
-    ),
-    radial-gradient(
-      circle at 0% 95%,
-      rgba(23, 147, 209, 0.1),
-      transparent 25rem
-    ),
-    var(--bg);
-  font-family: "Roboto-Regular", system-ui, sans-serif;
-  font-size: 15px;
-}
-
-h1,
-h2,
-h3 {
-  font-family: "Syncopate-bold", system-ui, sans-serif;
-}
-
-code,
-kbd,
-.quick-access {
-  font-family: JetBrainsMonoNerdFont, monospace;
-}
-button,
-input {
-  font: inherit;
-  color: inherit;
-}
-h1 {
-  font-size: 28px;
-  letter-spacing: -0.025em;
-  margin: 7px 0 0;
-}
 .shell {
   width: min(980px, calc(100% - 56px));
   margin: auto;
@@ -59,6 +15,7 @@ h1 {
   gap: 40px;
   margin-bottom: 22px;
   margin-top: 25px;
+  text-align: right;
 }
 .eyebrow {
   font-family: "Syncopate-Bold", sans-serif;
@@ -88,9 +45,8 @@ h1 {
   position: relative;
   margin: 60px 30px 60px 30px;
 }
-.search-wrap:hover {
+.search:hover {
   box-shadow: 0 2px 18px rgba(23, 147, 209, 0.3);
-  border-radius: var(--border-radius);
 }
 .search {
   height: 60px;
@@ -113,11 +69,12 @@ h1 {
   border: 0;
   outline: 0;
   background: none;
-  color: var(--text);
+  color: var(--fg-high);
   font-size: 15px;
 }
 .search input::placeholder {
   color: var(--muted);
+  font-family: "Roboto-Regular";
 }
 .search-results {
   position: absolute;
@@ -192,11 +149,11 @@ h1 {
   background: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13px;
 }
 .ghost:hover,
 .footer-link:hover {
-  color: var(--text);
+  color: var(--cyan);
 }
 .shortcuts-grid {
   display: grid;
@@ -222,7 +179,7 @@ h1 {
   display: flex;
   align-items: start;
   gap: 13px;
-  color: var(--text);
+  color: var(--fg-high);
   text-decoration: none;
   transition: 0.15s ease;
 }
@@ -253,7 +210,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 11px;
-  color: var(--text);
+  color: var(--fg-high);
   text-decoration: none;
   transition: 0.15s ease;
 }
@@ -328,7 +285,8 @@ h1 {
   margin-top: 30px;
   padding-top: 16px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
+  font-family: "Roboto-Regular";
 }
 .version {
   margin-left: auto;
@@ -365,7 +323,7 @@ h1 {
   background: none;
   border: 0;
   outline: 0;
-  color: var(--text);
+  color: var(--fg-high);
   font-size: 15px;
 }
 kbd {
@@ -397,9 +355,7 @@ kbd {
   color: var(--fg);
 }
 .quick-access:hover {
-  color: var(--text);
-  transition: 0.15s ease-in;
-  transform: translateY(-12px);
+  color: var(--cyan);
   cursor: pointer;
 }
 /* ------------------------- */

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New Tab</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png" />
+    <link rel="stylesheet" href="css/newtab.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="header">
+        <div>
+          <h1 id="greeting">hello Patrick</h1>
+        </div>
+        <div>
+          <span id="expand" class="quick-access hidden"></span>
+          <span id="notify" class="quick-access" data-tooltip="Notification"
+            ></span
+          >
+          <span id="dashboard" class="quick-access" data-tooltip="Dashboard"
+            >󰨝</span
+          >
+          <span id="options" class="quick-access" data-tooltip="Options"
+            ></span
+          >
+        </div>
+      </section>
+
+      <hr class="hr" />
+
+      <section class="search-wrap">
+        <div class="search card">
+          <span class="search-icon">⌕</span>
+          <input
+            id="search"
+            autocomplete="off"
+            placeholder="Search in your dashboard…"
+          />
+        </div>
+        <div id="search-results" class="search-results card hidden"></div>
+      </section>
+
+      <section class="shortcuts">
+        <div id="shortcuts" class="shortcuts-grid"></div>
+      </section>
+
+      <section class="apps">
+        <div id="apps" class="apps-grid"></div>
+        <div class="card card-big">
+          <div>
+            <div class="eyebrow">Tasks</div>
+            <pre id="content" class="content"></pre>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <button id="settings" class="footer-link">Electric Midnight</button>
+        <span class="footer-sep">·</span>
+        <button id="command-palette" class="footer-link">
+          Command Palette
+        </button>
+        <span class="footer-sep">·</span>
+        <button id="customize-chrome" class="footer-link">
+          Customize Chrome
+        </button>
+        <span id="version" class="version">v0.7.0</span>
+      </footer>
+    </main>
+
+    <div id="palette" class="overlay hidden">
+      <div class="palette card">
+        <div class="palette-search">
+          <span>›</span>
+          <input id="palette-input" placeholder="Type a command…" />
+          <kbd>Esc</kbd>
+        </div>
+        <div id="palette-list"></div>
+      </div>
+    </div>
+
+    <script src="js/helper.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/userData.js"></script>
+    <script src="js/renderApps.js"></script>
+    <script src="js/renderShortcuts.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/cmdPalette.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/init.js"></script>
+    <script src="widgets/tasks.js"></script>
+  </body>
+</html>

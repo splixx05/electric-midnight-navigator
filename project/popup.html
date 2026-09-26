@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quick Access</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon16.png" />
-    <link rel="stylesheet" href="css/popup.css" />
-    <link rel="stylesheet" href="css/tooltip.css" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png" />
+    <link rel="stylesheet" href="css/newtab.css" />
   </head>
   <body>
     <main class="shell">
       <header class="header">
         <div>
+          <span id="dashboard" class="quick-access hidden"></span>
           <span id="notify" class="quick-access"></span>
           <span id="expand" class="quick-access">󰨝</span>
           <span id="options" class="quick-access"></span>
@@ -45,7 +45,7 @@
         <button id="customize-chrome" class="footer-link">
           Customize Chrome
         </button>
-        <span class="version">v0.5.0</span>
+        <span class="version">v0.7.0</span>
       </footer>
     </main>
 
@@ -60,7 +60,14 @@
       </div>
     </div>
 
-    <script src="js/popup.js"></script>
+    <script src="js/helper.js"></script>
     <script src="js/config.js"></script>
+    <script src="js/userData.js"></script>
+    <script src="js/renderShortcuts.js"></script>
+    <script src="js/renderApps.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/cmdPalette.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/init.js"></script>
   </body>
 </html>

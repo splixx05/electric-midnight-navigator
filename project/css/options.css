@@ -1,70 +1,8 @@
-:root {
-  --cyan: #1793d1;
-  --violet: #9a63ff;
-  --fg: #7898c7;
-  --text: #b4c9ff;
-  --muted: #4a6070;
-  --bg: #071321;
-  --panel: #182749;
-  --panel2: rgba(24, 31, 64, 0.3);
-  --border: #283457;
-  --hover: #182749;
-  --danger: #ff4747;
-}
-* {
-  box-sizing: border-box;
-}
-@font-face {
-  font-family: "Roboto-Regular";
-  src: url("../fonts/Roboto-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Syncopate-Bold";
-  src: url("../fonts/Syncopate-Bold.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrainsMonoNerdFont-Medium";
-  src: url("../fonts/JetBrainsMonoNerdFont-Medium.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--fg);
-  background:
-    radial-gradient(
-      circle at 95% 0%,
-      rgba(23, 147, 209, 0.1),
-      transparent 30rem
-    ),
-    radial-gradient(
-      circle at 0% 95%,
-      rgba(23, 147, 209, 0.1),
-      transparent 25rem
-    ),
-    var(--bg);
-  font-family:
-    Roboto-Regular,
-    Syncopate-Bold,
-    JetBrainsMonoNerdFont-Medium,
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif;
-}
-button,
-input {
-  font: inherit;
-  color: inherit;
-}
+@import url("./root/fonts.css");
+@import url("./root/var.css");
+@import url("./root/tooltip.css");
+@import url("./root/body.css");
+
 .settings-shell {
   width: min(900px, calc(100% - 40px));
   margin: auto;
@@ -87,7 +25,7 @@ h1 {
 .hint,
 header p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   margin: 7px 0 0;
 }
 .panel {
@@ -107,7 +45,7 @@ header p {
 .eyebrow {
   font-family: "Syncopate-Bold", sans-serif;
   color: var(--cyan);
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.19em;
 }
@@ -116,6 +54,7 @@ h2 {
   margin: 6px 0 0;
 }
 .primary {
+  font-family: "Roboto-Regular", "JetBrainsMonoNerdFont-Medium", sans-serif;
   border: 1px solid var(--border);
   background: var(--panel2);
   border-radius: 7px;
@@ -156,7 +95,7 @@ h2 {
   background: var(--panel2);
   padding: 0 9px;
   outline: 0;
-  font-size: 11px;
+  font-size: 13px;
 }
 .editor-row input:hover {
   box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
@@ -187,7 +126,6 @@ footer {
   align-items: center;
   gap: 16px;
   color: var(--muted);
-  font-size: 11px;
   padding: 8px 2px;
 }
 .danger {
@@ -196,7 +134,14 @@ footer {
   background: none;
   color: var(--danger);
   cursor: pointer;
-  font-size: 11px;
+}
+.danger:hover {
+  color: red;
+}
+footer,
+.danger {
+  font-size: 13px;
+  font-family: "Roboto-Regular", "JetBrainsMonoNerdFont-Medium", sans-serif;
 }
 .saved {
   opacity: 0;
