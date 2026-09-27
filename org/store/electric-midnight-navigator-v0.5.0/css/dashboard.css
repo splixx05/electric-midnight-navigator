@@ -1,0 +1,91 @@
+@import url("./comp/var.css");
+@import url("./comp/fonts.css");
+
+@import url("./comp/assets.css");
+@import url("./comp/buttons.css");
+@import url("./comp/layout.css");
+@import url("./comp/palette.css");
+@import url("./comp/search.css");
+@import url("./comp/structur.css");
+@import url("./comp/tooltip.css");
+@import url("./comp/widgets.css");
+@import url("./comp/objects.css");
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--fg);
+  background:
+    radial-gradient(
+      circle at 95% 0%,
+      rgba(23, 147, 209, 0.1),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 0% 95%,
+      rgba(23, 147, 209, 0.1),
+      transparent 25rem
+    ),
+    var(--bg);
+  font-family: "Roboto-Regular", system-ui, sans-serif;
+  font-size: 15px;
+}
+.header,
+.eyebrow,
+.shortcut,
+.card,
+.quick-access {
+  animation: fade-in 0.7s ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    /* transform: translateX(-80px); */
+  }
+
+  to {
+    opacity: 1;
+    /* transform: translateX(0); */
+  }
+}
+@media (max-width: 900px) {
+  .tools-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .shell {
+    width: min(100% - 24px, 1240px);
+    padding-top: 25px;
+  }
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .header {
+    gap: 20px;
+  }
+}
+@media (max-width: 620px) {
+  .header {
+    display: block;
+  }
+  .tools-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .mode-label {
+    display: none;
+  }
+  .mode-menu {
+    right: 8px;
+  }
+  .footer {
+    flex-wrap: wrap;
+  }
+}

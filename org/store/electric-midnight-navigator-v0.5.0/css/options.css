@@ -1,0 +1,240 @@
+:root {
+  --cyan: #1793d1;
+  --violet: #9a63ff;
+  --fg: #7898c7;
+  --text: #b4c9ff;
+  --muted: #4a6070;
+  --bg: #071321;
+  --panel: #182749;
+  --panel2: rgba(24, 31, 64, 0.3);
+  --border: #283457;
+  --hover: #182749;
+  --danger: #ff4747;
+}
+* {
+  box-sizing: border-box;
+}
+@font-face {
+  font-family: "Roboto-Regular";
+  src: url("../fonts/Roboto-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Syncopate-Bold";
+  src: url("../fonts/Syncopate-Bold.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrainsMonoNerdFont-Medium";
+  src: url("../fonts/JetBrainsMonoNerdFont-Medium.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--fg);
+  background:
+    radial-gradient(
+      circle at 95% 0%,
+      rgba(23, 147, 209, 0.1),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 0% 95%,
+      rgba(23, 147, 209, 0.1),
+      transparent 25rem
+    ),
+    var(--bg);
+  font-family:
+    Roboto-Regular,
+    Syncopate-Bold,
+    JetBrainsMonoNerdFont-Medium,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+.settings-shell {
+  width: min(900px, calc(100% - 40px));
+  margin: auto;
+  padding: 45px 0;
+  animation: fade-in;
+}
+header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 30px;
+  margin-top: 10px;
+}
+h1 {
+  font-family: "Syncopate-Bold", sans-serif;
+  font-size: 28px;
+  margin: 7px 0;
+}
+.hint,
+header p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 7px 0 0;
+}
+.panel {
+  background: rgba(24, 39, 73, 0.3);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+.eyebrow {
+  font-family: "Syncopate-Bold", sans-serif;
+  color: var(--cyan);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.19em;
+}
+h2 {
+  font-size: 15px;
+  margin: 6px 0 0;
+}
+.primary {
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  border-radius: 7px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  cursor: pointer;
+}
+.primary:hover {
+  background: var(--hover);
+  border-color: var(--cyan);
+}
+.editor-list {
+  font-family: "JetBrainsMonoNerdFont-Medium", sans-serif;
+  display: grid;
+  gap: 7px;
+}
+.editor-row {
+  display: grid;
+  grid-template-columns:
+    32px 150px minmax(460px, 1fr) minmax(220px, 1.5fr)
+    minmax(140px, 1fr) 32px;
+  gap: 12px;
+  align-items: center;
+  padding: 7px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+.editor-row.dragging {
+  opacity: 0.45;
+}
+.editor-row input {
+  width: 100%;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--panel2);
+  padding: 0 9px;
+  outline: 0;
+  font-size: 11px;
+}
+.editor-row input:hover {
+  box-shadow: 0 0 8px rgba(23, 147, 209, 0.3);
+}
+.editor-row input:focus {
+  border-color: var(--cyan);
+}
+.drag,
+.delete {
+  height: 35px;
+  width: 35px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  border-radius: 6px;
+}
+.drag:hover,
+.delete:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.delete {
+  font-size: 20px;
+}
+footer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 11px;
+  padding: 8px 2px;
+}
+.danger {
+  margin-left: auto;
+  border: 0;
+  background: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 11px;
+}
+.saved {
+  opacity: 0;
+  transition: 0.15s ease;
+  color: var(--cyan);
+}
+.saved.show {
+  opacity: 1;
+}
+
+.panel,
+.header,
+.primary {
+  animation: fade-in 0.9s ease-out;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 800px) {
+  .editor-row {
+    grid-template-columns: 32px 42px 1fr 32px;
+  }
+  .editor-row .url,
+  .editor-row .description,
+  .description-spacer {
+    grid-column: 3/5;
+  }
+  .panel-head {
+    display: block;
+  }
+  .panel-head .primary {
+    margin-top: 12px;
+  }
+}

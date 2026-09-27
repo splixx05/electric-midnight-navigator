@@ -1,0 +1,45 @@
+@font-face {
+  font-family: "Syncopate-Bold";
+  src: url("../../fonts/Syncopate-Bold.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto-Regular";
+  src: url("../../fonts/Roboto-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto-Medium";
+  src: url("../../fonts/Roboto-Medium.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrainsMonoNerdFont-Medium";
+  src: url("../../fonts/JetBrainsMonoNerdFont-Medium.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Syncopate-bold", system-ui, sans-serif;
+}
+
+code,
+kbd,
+.quick-access {
+  font-family: JetBrainsMonoNerdFont, monospace;
+}
+h1 {
+  font-size: 28px;
+  letter-spacing: -0.025em;
+  margin: 7px 0 0;
+}

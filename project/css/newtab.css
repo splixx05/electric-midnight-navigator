@@ -1,85 +1,8 @@
-:root {
-  --cyan: #1793d1;
-  --cyan-muted: rgba(23, 147, 209, 0.3);
-  --violet: #9a63ff;
-  --fg: #7898c7;
-  --text: #b4c9ff;
-  --muted: #4a6070;
-  --bg: #071321;
-  --panel: #182749;
-  --panel2: rgba(24, 31, 64, 0.3);
-  --border: #283457;
-  --hover: #182749;
-  --border-radius: 21px;
-}
-* {
-  box-sizing: border-box;
-}
-@font-face {
-  font-family: "Syncopate-Bold";
-  src: url("../fonts/Syncopate-Bold.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Roboto-Regular";
-  src: url("../fonts/Roboto-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrainsMonoNerdFont-Medium";
-  src: url("../fonts/JetBrainsMonoNerdFont-Medium.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
+@import url("./root/fonts.css");
+@import url("./root/var.css");
+@import url("./root/tooltip.css");
+@import url("./root/body.css");
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  color: var(--fg);
-  background:
-    radial-gradient(
-      circle at 95% 0%,
-      rgba(23, 147, 209, 0.1),
-      transparent 30rem
-    ),
-    radial-gradient(
-      circle at 0% 95%,
-      rgba(23, 147, 209, 0.1),
-      transparent 25rem
-    ),
-    var(--bg);
-  font-family:
-    Roboto-Regular, JetBrainsMonoNerdFont-Medium, system-ui, sans-serif;
-  font-size: 15px;
-}
-
-h1,
-h2,
-h3 {
-  font-family: Syncopate, system-ui, sans-serif;
-}
-
-code,
-kbd,
-.quick-access {
-  font-family: JetBrainsMonoNerdFont, monospace;
-}
-button,
-input {
-  font: inherit;
-  color: inherit;
-}
-h1 {
-  font-family: "Syncopate-Bold", sans-serif;
-  font-size: 28px;
-  letter-spacing: -0.025em;
-  margin: 7px 0 0;
-}
 .shell {
   width: min(980px, calc(100% - 56px));
   margin: auto;
@@ -92,6 +15,7 @@ h1 {
   gap: 40px;
   margin-bottom: 22px;
   margin-top: 25px;
+  text-align: right;
 }
 .eyebrow {
   font-family: "Syncopate-Bold", sans-serif;
@@ -121,9 +45,8 @@ h1 {
   position: relative;
   margin: 60px 30px 60px 30px;
 }
-.search-wrap:hover {
+.search:hover {
   box-shadow: 0 2px 18px rgba(23, 147, 209, 0.3);
-  border-radius: var(--border-radius);
 }
 .search {
   height: 60px;
@@ -146,11 +69,12 @@ h1 {
   border: 0;
   outline: 0;
   background: none;
-  color: var(--text);
+  color: var(--fg-high);
   font-size: 15px;
 }
 .search input::placeholder {
   color: var(--muted);
+  font-family: "Roboto-Regular";
 }
 .search-results {
   position: absolute;
@@ -225,11 +149,11 @@ h1 {
   background: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 13px;
 }
 .ghost:hover,
 .footer-link:hover {
-  color: var(--text);
+  color: var(--cyan);
 }
 .shortcuts-grid {
   display: grid;
@@ -255,7 +179,7 @@ h1 {
   display: flex;
   align-items: start;
   gap: 13px;
-  color: var(--text);
+  color: var(--fg-high);
   text-decoration: none;
   transition: 0.15s ease;
 }
@@ -286,7 +210,7 @@ h1 {
   display: flex;
   align-items: center;
   gap: 11px;
-  color: var(--text);
+  color: var(--fg-high);
   text-decoration: none;
   transition: 0.15s ease;
 }
@@ -361,7 +285,8 @@ h1 {
   margin-top: 30px;
   padding-top: 16px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
+  font-family: "Roboto-Regular";
 }
 .version {
   margin-left: auto;
@@ -398,7 +323,7 @@ h1 {
   background: none;
   border: 0;
   outline: 0;
-  color: var(--text);
+  color: var(--fg-high);
   font-size: 15px;
 }
 kbd {
@@ -430,9 +355,7 @@ kbd {
   color: var(--fg);
 }
 .quick-access:hover {
-  color: var(--text);
-  transition: 0.15s ease-in;
-  transform: translateY(-12px);
+  color: var(--cyan);
   cursor: pointer;
 }
 /* ------------------------- */
@@ -442,6 +365,7 @@ kbd {
 .header,
 .shortcut,
 .card,
+.app,
 .quick-access {
   animation: fade-in 0.7s ease-out;
 }

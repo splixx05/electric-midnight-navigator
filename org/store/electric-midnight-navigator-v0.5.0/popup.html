@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quick Access</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon16.png" />
+    <link rel="stylesheet" href="css/popup.css" />
+    <link rel="stylesheet" href="css/tooltip.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <span id="notify" class="quick-access"></span>
+          <span id="expand" class="quick-access">󰨝</span>
+          <span id="options" class="quick-access"></span>
+        </div>
+      </header>
+      <section class="search-wrap">
+        <div class="search card">
+          <span class="search-icon">⌕</span>
+          <input
+            id="search"
+            autocomplete="off"
+            autofocus
+            placeholder="Search your dashboard…"
+          />
+        </div>
+        <div id="search-results" class="search-results card hidden"></div>
+      </section>
+
+      <section class="section">
+        <div id="shortcuts" class="shortcuts-grid"></div>
+        <div id="apps" class="hidden"></div>
+      </section>
+
+      <footer class="footer">
+        <button id="settings" class="footer-link">Electric Midnight</button>
+        <span class="footer-sep">·</span>
+        <button id="command-palette" class="footer-link">
+          Command Palette
+        </button>
+        <span class="footer-sep">·</span>
+        <button id="customize-chrome" class="footer-link">
+          Customize Chrome
+        </button>
+        <span class="version">v0.5.0</span>
+      </footer>
+    </main>
+
+    <div id="palette" class="overlay hidden">
+      <div class="palette card">
+        <div class="palette-search">
+          <span>›</span>
+          <input id="palette-input" placeholder="Type a command…" />
+          <kbd>Esc</kbd>
+        </div>
+        <div id="palette-list"></div>
+      </div>
+    </div>
+
+    <script src="js/popup.js"></script>
+    <script src="js/config.js"></script>
+  </body>
+</html>

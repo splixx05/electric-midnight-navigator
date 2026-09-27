@@ -96,7 +96,6 @@ const DASHBOARD = {
     jiraNotifications: [
       { title: "3 new mentions", meta: "Project Alpha" },
       { title: "Issue assigned to you", meta: "PROJ-1842" },
-      { title: "Comment on your issue", meta: "PROJ-1819" },
     ],
     jiraOverdue: [
       { title: "Update customer documentation", meta: "2 days overdue" },
