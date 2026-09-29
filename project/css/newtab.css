@@ -13,10 +13,14 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 40px;
-  margin-bottom: 22px;
-  margin-top: 25px;
+  margin-bottom: 2px;
+  margin-top: 2px;
   text-align: right;
 }
+/* .greeting { */
+/*   font-size: 18px; */
+/*   align-items: left; */
+/* } */
 .eyebrow {
   font-family: "Syncopate-Bold", sans-serif;
   color: var(--cyan);
@@ -54,13 +58,17 @@
   align-items: center;
   gap: 12px;
   padding: 0 12px 0 17px;
+  font-size: 12px;
 }
 .search:focus-within {
   border-color: var(--cyan);
   box-shadow: 0 0 0 1px rgba(23, 147, 209, 1);
 }
 .search-icon {
-  font-size: 32px;
+  font-family: "JetBrainsMonoNF", monospace;
+  font-size: 16px;
+  margin-left: 5px;
+  margin-right: 5px;
   color: var(--cyan);
 }
 .search input {
@@ -149,7 +157,7 @@
   background: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 13px;
+  font-size: 11px;
 }
 .ghost:hover,
 .footer-link:hover {
@@ -163,11 +171,11 @@
 .apps-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
-  gap: 9px;
+  gap: 40px;
 }
 .apps {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(70, 1fr));
   gap: 40px;
   align-items: stretch;
 }

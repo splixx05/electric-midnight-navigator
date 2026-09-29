@@ -1,4 +1,4 @@
-import { marked } from "./lib/marked.esm.js";
+import { marked } from "./marked.esm.js";
 
 export async function loadMarkdown(path) {
   const response = await fetch(path);

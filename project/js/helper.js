@@ -12,7 +12,7 @@ const state = {
     dashboard: { label: "Dashboard", icon: "󰘳" },
     confluence: { label: "Confluence", icon: "" },
     bookmarks: { label: "Bookmarks", icon: "" },
-    gdrive: { label: "G-Drive", icon: "" },
+    gdrive: { label: "G-Drive", icon: "" },
   },
 };
 
@@ -46,3 +46,13 @@ function getTargetIcon(url) {
 function openUrl(url) {
   if (url && url !== "#") chrome.tabs.create({ url });
 }
+
+// chrome.notifications.onClicked.addListener(function (notificationId) {
+//   if (notificationId === "notifyId") {
+//     // Open the dashboard when clicked
+//     chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+//
+//     // Clear the notification after clicking
+//     chrome.notifications.clear(notificationId);
+//   }
+// });

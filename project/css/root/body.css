@@ -19,7 +19,7 @@ body {
     ),
     var(--bg);
   font-family: "Roboto-Medium", system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 13px;
 }
 
 button,

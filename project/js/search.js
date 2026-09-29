@@ -2,6 +2,7 @@ function setMode(mode) {
   state.mode = mode;
   const m = state.modes[mode];
   $("#search-results").classList.add("hidden");
+  $("#search-icon").textContent = m?.icon ?? "";
   $("#search").placeholder =
     mode === "dashboard"
       ? "Search your dashboard…"
@@ -58,6 +59,31 @@ function renderSearchResults(query) {
   });
 }
 
+function submitSearch() {
+  const q = $("#search").value.trim();
+  if (!q) return;
+
+  if (state.mode === "dashboard") {
+    const matches = dashboardMatches(q);
+    if (matches[0]) {
+      openUrl(matches[0].url);
+      return;
+    }
+    return;
+  }
+
+  let target;
+  if (state.mode === "confluence")
+    target = DASHBOARD.search.confluence.url + encodeURIComponent(q);
+  else if (state.mode === "bookmarks")
+    target = DASHBOARD.search.bookmarks + encodeURIComponent(q);
+  else if (state.mode === "gdrive")
+    target = DASHBOARD.search.gdrive + encodeURIComponent(q);
+  else target = DASHBOARD.search.web + encodeURIComponent(q);
+
+  openUrl(target);
+}
+
 // ─────────────────────────────────────
 // Search Events
 // ─────────────────────────────────────
@@ -81,4 +107,31 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".search-wrap")) {
     $("#search-results").classList.add("hidden");
   }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.key.toLowerCase() === "d") {
+    e.preventDefault();
+    executeCommand("dashboard");
+  }
+});
+
+// Search aliases
+const MODE_ALIASES = {
+  "!d": "dashboard",
+  "!b": "bookmarks",
+  "!c": "confluence",
+  "!g": "gdrive",
+};
+
+$("#search").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+
+  const commandId = MODE_ALIASES[e.target.value.trim().toLowerCase()];
+
+  if (!commandId) return;
+
+  e.preventDefault();
+  e.target.value = "";
+  executeCommand(commandId);
 });

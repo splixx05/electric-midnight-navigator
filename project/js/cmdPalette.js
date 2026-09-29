@@ -100,4 +100,21 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
     openPalette();
   }
+
+  if (e.ctrlKey && e.key.toLowerCase() === "d") {
+    e.preventDefault();
+    executeCommand("dashboard");
+  }
+  if (e.ctrlKey && e.key.toLowerCase() === "b") {
+    e.preventDefault();
+    executeCommand("bookmarks");
+  }
+  if (e.ctrlKey && e.key.toLowerCase() === "c") {
+    e.preventDefault();
+    executeCommand("confluence");
+  }
+  if (e.ctrlKey && e.key.toLowerCase() === "g") {
+    e.preventDefault();
+    executeCommand("gdrive");
+  }
 });
