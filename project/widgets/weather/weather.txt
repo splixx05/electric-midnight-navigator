@@ -1,0 +1,2 @@
+https://api.openweathermap.org/data/4.0/onecall/timeline/15min?lat=47.0992&lon=9.0631&appid=b36ee401e05ffa89a6d6750496ebdef0
+

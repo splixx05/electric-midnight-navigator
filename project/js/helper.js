@@ -9,7 +9,7 @@ const state = {
   shortcuts: [],
   apps: [],
   modes: {
-    dashboard: { label: "Dashboard", icon: "󰘳" },
+    dashboard: { label: "Dashboard", icon: "󰨝" },
     confluence: { label: "Confluence", icon: "" },
     bookmarks: { label: "Bookmarks", icon: "" },
     gdrive: { label: "G-Drive", icon: "" },

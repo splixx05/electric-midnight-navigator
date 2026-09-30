@@ -297,7 +297,10 @@ code {
   box-shadow: 0 0 0 1px rgba(23, 147, 209, 1);
 }
 .search-icon {
-  font-size: 32px;
+  font-family: "JetBrainsMonoNerdFont-Medium", monospace;
+  font-size: 16px;
+  margin-left: 5px;
+  margin-right: 5px;
   color: var(--cyan);
 }
 .search input {
@@ -544,12 +547,12 @@ h3 {
 }
 /* ----------- WIDGETS ----------------- */
 .widget-primary {
-  min-height: 350px;
+  min-height: 450px;
   min-width: auto;
 }
 .widget {
   padding: 17px;
-  min-height: 350px;
+  min-height: 450px;
   min-width: auto;
   gap: 13px;
 }

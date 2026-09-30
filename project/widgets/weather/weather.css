@@ -1,0 +1,85 @@
+.weather-widget {
+  padding: 1.25rem;
+  border: 1px solid var(--cyan-muted);
+  border-radius: 16px;
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(154, 99, 255, 0.15),
+      transparent 55%
+    ),
+    var(--panel, #182749);
+  color: var(--fg-high, #b4c9ff);
+}
+
+.weather-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.weather-location {
+  color: var(--fg, #7898c7);
+  font-size: 0.8rem;
+}
+
+.weather-header h2 {
+  margin: 0.4rem 0;
+  font-size: 1rem;
+}
+
+.weather-icon {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.weather-temperature {
+  font-size: 3.5rem;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
+.weather-temperature span {
+  margin-left: 0.15rem;
+  font-size: 1.5rem;
+  color: var(--cyan, #1793d1);
+  vertical-align: top;
+}
+
+.weather-description {
+  margin-top: 0;
+  text-transform: capitalize;
+  color: var(--fg, #7898c7);
+}
+
+.weather-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cyan-muted);
+}
+
+.weather-details div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.weather-details span {
+  font-size: 0.75rem;
+  color: var(--fg, #7898c7);
+}
+
+.weather-details strong {
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.weather-error {
+  color: var(--danger, #ff4747);
+}
