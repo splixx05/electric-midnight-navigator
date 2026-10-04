@@ -13,13 +13,6 @@ $("#expand").addEventListener("click", () =>
     url: chrome.runtime.getURL("dashboard.html"),
   }),
 );
-$("#notify").addEventListener("click", () =>
-  chrome.windows.create({
-    url: "https://mail.google.com/",
-    width: 1800,
-    height: 1200,
-  }),
-);
 
 // ─────────────────────────────────────
 // Footer Tools

@@ -157,7 +157,7 @@
   background: none;
   color: var(--muted);
   cursor: pointer;
-  font-size: 11px;
+  font-size: 12px;
 }
 .ghost:hover,
 .footer-link:hover {
@@ -182,7 +182,7 @@
 
 .app {
   max-height: 32px;
-  max-width: 12px;
+  max-width: 32px;
   padding: 14px;
   display: flex;
   align-items: start;
@@ -223,7 +223,7 @@
   transition: 0.15s ease;
 }
 .app img:hover {
-  box-shadow: 0 12px 48px rgba(23, 147, 209, 0.5);
+  filter: drop-shadow(0 12px 48px rgba(23, 147, 209, 1));
   transform: translateY(-2px);
   transition: 0.15s ease;
 }
@@ -247,6 +247,7 @@
   color: var(--muted);
   font-size: 12px;
   padding: 10px 2px;
+  margin-left: 15px;
 }
 .column {
   display: grid;
@@ -353,18 +354,14 @@ kbd {
   cursor: pointer;
   text-align: left;
 }
-.palette-row:hover {
-  background: var(--hover);
-  box-shadow: 0 0 8px rgba(23, 147, 209, 0.1);
-}
 .quick-access {
   padding: 15px;
   font-size: 21px;
   color: var(--fg);
 }
 .quick-access:hover {
-  color: var(--cyan);
   cursor: pointer;
+  filter: drop-shadow(0 12 48px rgba(23, 147, 209, 0.1));
 }
 /* ------------------------- */
 /* Animationen

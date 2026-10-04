@@ -3,15 +3,14 @@
   "name": "Electric Midnight Navigator",
   "version": "0.7.0",
   "description": "A navigator for your Chrome including new tab, Dashboard and a quick launcher.",
-
   "icons": {
     "16": "icons/favicon.png",
     "32": "icons/favicon.png",
     "48": "icons/favicon.png",
     "128": "icons/favicon.png"
   },
-
   "homepage_url": "https://github.com/splixx05/electric-midnight-navigator",
+
   "chrome_url_overrides": {
     "newtab": "newtab.html"
   },
@@ -22,13 +21,21 @@
   },
 
   "options_page": "options.html",
+
   "permissions": [
     "tabs",
     "storage",
     "bookmarks",
     "favicon",
     "management",
-    "notifications"
+    "notifications",
+    "identity"
   ],
-  "host_permissions": ["https://calendar.google.com/*"]
+
+  "host_permissions": ["https://www.googleapis.com/*"],
+
+  "oauth2": {
+    "client_id": "60389157913-duuf0skcvk2eo92drhkpotf47d5um7jr.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/gmail.readonly"]
+  }
 }

@@ -6,15 +6,15 @@
     <title>Dashboard</title>
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png" />
     <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="widgets/weather/weather.css" />
   </head>
 
   <body>
     <main class="shell">
       <header class="header">
-        <div>
-          <h1 class="greeting">hello Patrick</h1>
-        </div>
-
+        <section class="weather-widget" id="weather">
+          <p class="weather-loading">Loading weather...</p>
+        </section>
         <div>
           <span id="expand" class="quick-access hidden"></span>
           <span id="dashboard" class="quick-access hidden"></span>
@@ -149,5 +149,6 @@
     <script src="js/tools.js"></script>
     <script src="js/sidebar.js"></script>
     <script src="js/init.js"></script>
+    <script src="widgets/weather/weather.js"></script>
   </body>
 </html>

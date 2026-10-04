@@ -6,6 +6,7 @@
     <title>New Tab</title>
     <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png" />
     <link rel="stylesheet" href="css/newtab.css" />
+    <link rel="stylesheet" href="widgets/notify/style.css" />
   </head>
   <body>
     <main class="shell">
@@ -15,7 +16,7 @@
         </div>
         <div>
           <span id="expand" class="quick-access hidden"></span>
-          <span id="notify" class="quick-access" data-tooltip="Notification"
+          <span id="notify" class="quick-access" data-tooltip="Notifications"
             ></span
           >
           <span id="dashboard" class="quick-access" data-tooltip="Dashboard"
@@ -79,6 +80,18 @@
         <div id="palette-list"></div>
       </div>
     </div>
+    <div id="notifications" class="overlay hidden">
+      <div class="notifications card">
+        <div class="notifications-head">
+          <span>Notifications</span>
+          <button id="notifications-read" class="ghost">
+            Mark all as read
+          </button>
+        </div>
+
+        <div id="notifications-list"></div>
+      </div>
+    </div>
 
     <script src="js/helper.js"></script>
     <script src="js/config.js"></script>
@@ -89,5 +102,6 @@
     <script src="js/cmdPalette.js"></script>
     <script src="js/tools.js"></script>
     <script src="js/init.js"></script>
+    <script type="module" src="widgets/notify/notifications.js"></script>
   </body>
 </html>
