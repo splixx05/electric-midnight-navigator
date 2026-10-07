@@ -4,7 +4,7 @@ function renderShortcuts() {
         .map((link) => {
           const url = safeUrl(link.url);
           return `
-              <a class="shortcut card" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">
+              <a class="shortcut card" href="${escapeHtml(url)}" target="_self">
                 <span class="shortcut-icon">
                   <img src="${getTargetIcon(url)}" alt="" loading="lazy" > </span>
                 <span>${escapeHtml(link.name)}</span>

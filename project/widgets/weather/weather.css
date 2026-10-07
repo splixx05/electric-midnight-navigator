@@ -36,6 +36,7 @@
   font-size: 18px;
   color: var(--cyan, #1793d1);
   vertical-align: top;
+  margin-left: 5px;
 }
 
 .weather-description {

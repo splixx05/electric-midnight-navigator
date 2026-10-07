@@ -3,7 +3,7 @@
 // -----------------------------------------------------------------------------
 
 import { notificationManager } from "./notifications/notification-manager.js";
-import { loadGmailNotifications } from "./services/google/gmail.js";
+// import { loadGmailNotifications } from "./services/google/gmail.js";
 
 console.log("[Notifications] Module loaded");
 
