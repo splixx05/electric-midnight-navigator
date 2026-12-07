@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quick Access</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png" />
+    <link rel="stylesheet" href="css/newtab.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="header">
+        <div>
+          <span id="options" class="quick-access"></span>
+          <span id="myapps" class="quick-access">󰀻</span>
+        </div>
+      </section>
+      <section class="search-wrap">
+        <div class="search card">
+          <span id="search-icon" class="search-icon">󰨝</span>
+          <input
+            id="search"
+            autocomplete="off"
+            autofocus
+            placeholder="Search your dashboard…"
+          />
+        </div>
+        <div id="search-results" class="search-results card hidden"></div>
+      </section>
+
+      <section class="section">
+        <div id="shortcuts" class="shortcuts-grid"></div>
+      </section>
+      <hr class="hr" />
+      <section class="apps">
+        <div id="apps" class="apps-grid"></div>
+      </section>
+
+      <footer class="footer">
+        <button id="settings" class="footer-link">Electric Midnight</button>
+        <span class="footer-sep">·</span>
+        <button id="command-palette" class="footer-link">
+          Command Palette
+        </button>
+        <span class="footer-sep">·</span>
+        <button id="customize-chrome" class="footer-link">
+          Customize Chrome
+        </button>
+        <span class="version">v1.1.0</span>
+      </footer>
+    </main>
+
+    <div id="palette" class="overlay hidden">
+      <div class="palette card">
+        <div class="palette-search">
+          <span>›</span>
+          <input id="palette-input" placeholder="Type a command…" />
+          <kbd>Esc</kbd>
+        </div>
+        <div id="palette-list"></div>
+      </div>
+    </div>
+
+    <script src="js/helper.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/userData.js"></script>
+    <script src="js/renderApps.js"></script>
+    <script src="js/renderShortcuts_pop.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/cmdPalette.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/init.js"></script>
+  </body>
+</html>

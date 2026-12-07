@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EM — Settings</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png" />
+    <link rel="stylesheet" href="css/options.css" />
+  </head>
+  <body>
+    <main class="settings-shell">
+      <header>
+        <div class="header">
+          <h1>Customize dashboard</h1>
+          <p>Make the dashboard yours. Changes are saved locally in Chrome.</p>
+        </div>
+        <button class="primary" id="new-tab">New Tab</button>
+      </header>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Confluence</div>
+          </div>
+        </div>
+        <div>
+          <input
+            class="flexvar"
+            id="confluence"
+            placeholder="https://company.atlassian.net/wiki/search?text="
+          />
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Open Weather</div>
+          </div>
+        </div>
+        <div>
+          <input
+            class="flexvar"
+            id="weatherApiKey"
+            placeholder="Please enter your API key for Open Weather here..."
+          />
+        </div>
+        <div>
+          <input
+            class="flexvar"
+            id="cityID"
+            placeholder="Please enter your city here..."
+          />
+        </div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Shortcuts</div>
+          </div>
+          <button id="add-shortcut" class="primary"></button>
+        </div>
+        <div id="shortcuts" class="editor-list"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Apps</div>
+          </div>
+          <button id="add-app" class="primary"></button>
+        </div>
+        <div id="apps" class="editor-list"></div>
+      </section>
+
+      <footer>
+        <span>Electric Midnight Navigator - Made with </span>
+        <button id="reset" class="danger">Reset to defaults</button>
+        <span id="saved" class="saved">Saved</span>
+      </footer>
+    </main>
+
+    <template id="item-template">
+      <div class="editor-row">
+        <button class="drag" title="Drag to reorder">☷</button>
+        <input class="name" placeholder="Name" aria-label="Name" />
+        <input class="url" placeholder="https://…" aria-label="URL" />
+        <input
+          class="description"
+          placeholder="Description"
+          aria-label="Description"
+        />
+        <button class="delete" title="Delete">×</button>
+      </div>
+    </template>
+
+    <script src="js/core.js"></script>
+    <script src="js/config.example.js"></script>
+    <script src="js/options.js"></script>
+  </body>
+</html>

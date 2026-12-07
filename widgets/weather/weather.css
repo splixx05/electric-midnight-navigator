@@ -1,0 +1,62 @@
+@import url("../../css/root/fonts.css");
+@import url("../../css/root/var.css");
+
+.weather-widget {
+  margin-left: 15px;
+  display: flex;
+  color: var(--fg-high);
+  font-family: "Syncopate-Bold", sans-serif;
+}
+
+.weather-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.weather-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-left: 50px;
+}
+
+.weather-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.weather-temperature {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+
+.weather-temperature span {
+  margin-left: 0.15rem;
+  font-size: 18px;
+  color: var(--cyan, #1793d1);
+  vertical-align: center;
+  margin-left: 5px;
+}
+
+.weather-description {
+  margin-top: 0;
+  text-transform: capitalize;
+  font-size: 16px;
+  color: var(--fg, #7898c7);
+}
+
+.weather-location {
+  margin-top: 0;
+  text-transform: capitalize;
+  font-size: 16px;
+  color: var(--fg, #7898c7);
+}
+
+.weather-error {
+  color: var(--danger, #ff4747);
+}

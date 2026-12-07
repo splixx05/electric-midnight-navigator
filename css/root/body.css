@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--fg);
+  background:
+    radial-gradient(
+      circle at 95% 0%,
+      rgba(23, 147, 209, 0.1),
+      transparent 30rem
+    ),
+    radial-gradient(
+      circle at 0% 95%,
+      rgba(23, 147, 209, 0.1),
+      transparent 25rem
+    ),
+    var(--bg);
+  font-family: "Roboto-Medium", system-ui, sans-serif;
+  font-size: 13px;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New Tab</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon.png" />
+    <link rel="stylesheet" href="css/newtab.css" />
+    <link rel="stylesheet" href="widgets/weather/weather.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <!-- Header -->
+      <header class="header">
+        <div>
+          <h1 class="greeting">Electric Midnight™</h1>
+        </div>
+        <div>
+          <section class="weather-widget" id="weather">
+            <p class="weather-loading">Loading weather...</p>
+          </section>
+        </div>
+        <div>
+          <span id="expand" class="quick-access hidden"></span>
+          <span id="options" class="quick-access" data-tooltip="Options"
+            ></span
+          >
+          <span id="myapps" class="quick-access" data-tooltip="MyApps">󰀻</span>
+        </div>
+      </header>
+
+      <hr class="hr" />
+
+      <!-- Search Bar -->
+      <section class="search-wrap">
+        <div class="search card">
+          <span id="search-icon" class="search-icon">󰨝</span>
+          <input
+            id="search"
+            autocomplete="off"
+            placeholder="Search in your dashboard…"
+          />
+        </div>
+        <div id="search-results" class="search-results card hidden"></div>
+      </section>
+
+      <!-- Shortcuts -->
+      <section class="shortcuts">
+        <div id="shortcuts" class="shortcuts-grid"></div>
+      </section>
+      <hr class="hr" />
+
+      <!-- Apps -->
+      <section class="apps">
+        <div id="apps" class="apps-grid"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <button id="settings" class="footer-link">Electric Midnight</button>
+        <span class="footer-sep">·</span>
+        <button id="command-palette" class="footer-link">
+          Command Palette
+        </button>
+        <span class="footer-sep">·</span>
+        <button id="customize-chrome" class="footer-link">
+          Customize Chrome
+        </button>
+        <span class="footer-sep">·</span>
+        <button id="help" class="footer-link">Help</button>
+        <span id="version" class="version">v1.1.0</span>
+      </footer>
+    </main>
+
+    <!-- Commands and Functions -->
+    <div id="palette" class="overlay hidden">
+      <div class="palette card">
+        <div class="palette-search">
+          <span>›</span>
+          <input id="palette-input" placeholder="Type a command…" />
+          <kbd>Esc</kbd>
+        </div>
+        <div id="palette-list"></div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/helper.js"></script>
+    <script src="js/core.js"></script>
+    <script src="js/userData.js"></script>
+    <script src="js/renderApps.js"></script>
+    <script src="js/renderShortcuts.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/cmdPalette.js"></script>
+    <script src="js/tools.js"></script>
+    <script src="js/init.js"></script>
+    <script src="widgets/weather/weather.js"></script>
+  </body>
+</html>
