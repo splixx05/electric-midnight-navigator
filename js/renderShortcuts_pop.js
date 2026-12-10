@@ -1,10 +1,4 @@
 function renderShortcuts() {
-  console.log("1. renderShortcuts aufgerufen!");
-  console.log("2. Element #shortcuts:", $("#shortcuts"));
-  console.log(
-    "3. state.shortcuts:",
-    typeof state !== "undefined" ? state.shortcuts : "state doesn't exist",
-  );
   $("#shortcuts").innerHTML = state.shortcuts.length
     ? state.shortcuts
         .map((link) => {
