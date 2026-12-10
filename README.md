@@ -135,6 +135,46 @@ Personal configuration is stored locally in the browser.
 
 External services are only contacted when their corresponding features are used, such as web searches or weather data retrieval.
 
+---
+
+## Export local storage from extension (backup)
+
+Open the extension popup, click on the options and open a dev console via "inspect".
+Switch to the tab "Console", paste this code and hit enter:
+
+```js
+chrome.storage.local.get(null, (data) => {
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "extension-backup.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+```
+
+This will downlaod a backup as json to ~/Downloads/ (unix) or C:\Users\<YourUsername>\Downloads (windows).
+
+## Import backup to local storage
+
+Open the extension popup, click on the options and open a dev console via "inspect".
+Switch to the tab "Console", paste this code (don't forget to prefill the json data) and hit enter:
+
+```js
+const backupData = /* put the content of json here */;
+
+chrome.storage.local.set(backupData, () => {
+  console.log("Import in chrome.storage.local abgeschlossen!");
+});
+```
+
+After import close the dev console, close the popup and reload the site.
+
+---
+
 ## 📃 License
 
 This project is released under the **MIT License**.
