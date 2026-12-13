@@ -36,13 +36,14 @@ Open the command palette with `Ctrl + K` and select the command you need.
 
 Search mode aliases are also available:
 
-| Alias | Action       |
-| ----- | ------------ |
-| `!d`  | Dashboard    |
-| `!b`  | Bookmarks    |
-| `!c`  | Confluence   |
-| `!g`  | Google Drive |
-| `!w`  | Web search   |
+| Alias | Action              |
+| ----- | ------------------- |
+| `!d`  | Dashboard           |
+| `!b`  | Bookmarks           |
+| `!c`  | Confluence          |
+| `!g`  | Google Drive        |
+| `!a`  | Prompt to Claude.ai |
+| `!w`  | Web search          |
 
 ### Customization
 

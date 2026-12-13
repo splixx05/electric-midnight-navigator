@@ -128,6 +128,7 @@ const MODE_ALIASES = {
   "!b": "bookmarks",
   "!c": "confluence",
   "!g": "gdrive",
+  "!a": "ai",
   "!w": "web",
 };
 
