@@ -13,6 +13,7 @@ const state = {
     confluence: { label: "Confluence", icon: " " },
     bookmarks: { label: "Bookmarks", icon: " " },
     gdrive: { label: "G-Drive", icon: " " },
+    ai: { label: "AI", icon: "󱚞 " },
     web: { label: "Web", icon: " " },
   },
 };

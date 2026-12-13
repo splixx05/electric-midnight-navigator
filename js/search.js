@@ -7,14 +7,16 @@ function setMode(mode) {
     mode === "dashboard"
       ? "Search your dashboard…"
       : mode === "confluence"
-        ? "Search Confluence…"
+        ? "Search in Confluence…"
         : mode === "bookmarks"
           ? "Search in your bookmarks…"
           : mode === "gdrive"
             ? "Search in your Google Drive…"
-            : mode === "web"
-              ? "Search in google…"
-              : "What are you looking for?…";
+            : mode === "ai"
+              ? "Search via AI…"
+              : mode === "web"
+                ? "Search in google…"
+                : "What are you looking for?…";
   $("#search").focus();
 }
 
@@ -81,6 +83,8 @@ function submitSearch() {
     target = DASHBOARD.search.bookmarks + encodeURIComponent(q);
   else if (state.mode === "gdrive")
     target = DASHBOARD.search.gdrive + encodeURIComponent(q);
+  else if (state.mode === "ai")
+    target = DASHBOARD.search.ai + encodeURIComponent(q);
   else target = DASHBOARD.search.web + encodeURIComponent(q);
 
   openUrl(target);

@@ -8,6 +8,7 @@ const DASHBOARD = {
     },
     bookmarks: "chrome://bookmarks/?q=",
     gdrive: "https://drive.google.com/drive/search?q=",
+    ai: "https://claude.ai/new?q=",
     web: "https://google.com/search?q=",
   },
 
@@ -21,6 +22,7 @@ const DASHBOARD = {
     { id: "confluence", name: "Search Confluence" },
     { id: "bookmarks", name: "Search Bookmarks" },
     { id: "gdrive", name: "Search Google Drive" },
+    { id: "ai", name: "Search via AI (Claude)" },
     { id: "web", name: "Search in the web (Google)" },
     { id: "customize", name: "Customize dashboard" },
   ],

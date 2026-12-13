@@ -55,6 +55,10 @@ function executeCommand(id) {
       setMode("gdrive");
       break;
 
+    case "ai":
+      setMode("ai");
+      break;
+
     case "web":
       setMode("web");
       break;
@@ -120,6 +124,10 @@ document.addEventListener("keydown", (e) => {
   if (e.ctrlKey && e.key.toLowerCase() === "g") {
     e.preventDefault();
     executeCommand("gdrive");
+  }
+  if (e.ctrlKey && e.key.toLowerCase() === "a") {
+    e.preventDefault();
+    executeCommand("ai");
   }
   if (e.ctrlKey && e.key.toLowerCase() === "w") {
     e.preventDefault();
