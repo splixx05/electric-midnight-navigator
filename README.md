@@ -4,7 +4,7 @@
 
 Electric Midnight Navigator is a lightweight browser extension that turns your new tab into a customizable workspace and gives you quick access to the tools, websites and resources you use every day.
 
-![Screenshot new tab](preview.png)
+![Screenshot new tab](preview.jpeg)
 
 Use it as a compact popup launcher or as your browser's New Tab page. Keep your shortcuts, apps and search tools together in one clean dashboard.
 
