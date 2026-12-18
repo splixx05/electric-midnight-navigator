@@ -13,7 +13,7 @@ function setMode(mode) {
           : mode === "gdrive"
             ? "Search in your Google Drive…"
             : mode === "ai"
-              ? "Search via AI…"
+              ? "Search via AI (Claude)…"
               : mode === "web"
                 ? "Search in google…"
                 : "What are you looking for?…";

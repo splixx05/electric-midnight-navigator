@@ -25,6 +25,9 @@
   background-clip: text;
   color: transparent;
 }
+.head {
+  margin-bottom: 15px;
+}
 .eyebrow {
   font-family: "Syncopate-Bold", sans-serif;
   color: var(--cyan);
@@ -51,7 +54,6 @@
 }
 .search-wrap {
   position: relative;
-  margin: 60px 30px 60px 30px;
 }
 .search:hover {
   box-shadow: 0 2px 18px rgba(23, 147, 209, 0.3);
@@ -147,9 +149,12 @@
   gap: 12px;
 }
 .cards,
-.apps,
-.shortcuts {
-  margin: 60px 30px 60px 30px;
+.shortcuts,
+.search-wrap {
+  margin: 60px 10px;
+}
+.apps {
+  margin: 60px 30px;
 }
 
 .card-big {
@@ -170,30 +175,31 @@
 }
 .shortcuts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 13px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 16px;
 }
 .apps-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
-  gap: 40px;
+  gap: 16px;
   align-items: stretch;
 }
 
 .app {
-  max-height: 32px;
-  max-width: 32px;
+  width: 62px;
+  height: 62px;
   padding: 14px;
   display: flex;
-  align-items: start;
-  gap: 13px;
+  align-items: center;
+  justify-content: center;
   color: var(--fg-high);
   text-decoration: none;
   transition: 0.15s ease;
 }
 .app-icon {
-  width: 100px;
-  height: 100px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
 }
 .app-copy {
   min-width: 0;
@@ -213,11 +219,14 @@
 }
 .shortcut {
   min-width: auto;
-  height: 56px;
-  padding: 0 13px;
+  height: 72px;
+  padding: 10 5px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 11px;
+  text-align: center;
+  justify-content: center;
+  gap: 5px;
   color: var(--fg-high);
   text-decoration: none;
   transition: 0.15s ease;
@@ -228,19 +237,21 @@
   transition: 0.15s ease;
 }
 .shortcut:hover {
-  box-shadow: 0 2px 18px rgba(23, 147, 209, 0.3);
+  filter: drop-shadow(0 24px 52px rgba(23, 147, 209, 1));
+  transform: translateY(-2px);
+  transition: 0.15s ease;
 }
 .shortcut-icon {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 .shortcut-icon img {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 .empty {
