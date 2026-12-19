@@ -4,7 +4,7 @@
 
 Electric Midnight Navigator is a lightweight browser extension that turns your new tab into a customizable workspace and gives you quick access to the tools, websites and resources you use every day.
 
-![Screenshot new tab](preview.jpeg)
+![Screenshot new tab](preview.jpg)
 
 Use it as a compact popup launcher or as your browser's New Tab page. Keep your shortcuts, apps and search tools together in one clean dashboard.
 
@@ -26,15 +26,16 @@ Switch between different search targets without leaving your dashboard:
 - **Confluence** – Search your Confluence workspace
 - **Bookmarks** – Search your browser bookmarks
 - **Google Drive** – Search your Drive content
+- **AI Prompt** - Creates a prompt that is passed to Claude AI
 - **Web** – Search the web with Google
 
 ### Command Palette
 
 Quickly switch between search modes and access dashboard actions.
 
-Open the command palette with `Ctrl + K` and select the command you need.
+Open the command palette with `Ctrl + K` and select the command you need. Each command has also its shortcut.
 
-Search mode aliases are also available:
+Search mode aliases are also available - just type the following in the searchbar:
 
 | Alias | Action              |
 | ----- | ------------------- |
@@ -47,7 +48,7 @@ Search mode aliases are also available:
 
 ### Customization
 
-![Screenshot options](prev_options.png)
+![Screenshot options](prev_options.jpg)
 
 Manage your personal workspace through the Options page:
 
