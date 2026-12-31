@@ -20,7 +20,7 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "JetBrainsMonoNerdFont-Medium";
+  font-family: "JetBrainsMono NF";
   src: url("../../fonts/JetBrainsMonoNerdFont-Medium.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
@@ -42,4 +42,10 @@ h1 {
   font-size: 28px;
   letter-spacing: -0.025em;
   margin: 7px 0 0;
+}
+
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  margin: 5px 0 0;
 }

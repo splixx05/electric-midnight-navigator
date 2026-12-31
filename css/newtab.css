@@ -10,11 +10,10 @@
 }
 .header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 40px;
+  gap: 12px;
   margin: 2px 2px;
-  text-align: right;
 }
 .greeting {
   font-size: 26px;
@@ -24,6 +23,11 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+.title {
+  margin: 0;
+  gap: 0px;
+  font-size: 22px;
 }
 .head {
   margin-bottom: 15px;
@@ -44,11 +48,42 @@
   margin-top: 33px;
   margin-left: 33px;
 }
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.theme-toggle input {
+  display: none;
+}
+
+.theme-toggle .icon {
+  display: none;
+  font-family: "JetBrainsMono NF", monospace;
+  font-size: 16px;
+  color: var(--cyan);
+  opacity: 0.7;
+}
+
+.theme-toggle input:not(:checked) ~ .moon {
+  display: inline-block;
+}
+
+.theme-toggle input:checked ~ .sun {
+  display: inline-block;
+}
 .content {
   margin-top: 32px;
   font-family: "Roboto-Regular";
   font-size: 16px;
 }
+
 #content {
   white-space: pre-wrap;
 }
@@ -71,7 +106,7 @@
   box-shadow: 0 0 0 1px rgba(23, 147, 209, 1);
 }
 .search-icon {
-  font-family: "JetBrainsMonoNerdFont-Medium", monospace;
+  font-family: "JetBrainsMono NF", monospace;
   font-size: 16px;
   margin-left: 5px;
   margin-right: 5px;
@@ -309,10 +344,6 @@
   font-size: 12px;
   font-family: "Roboto-Regular";
 }
-.version {
-  margin-left: auto;
-  color: #4f5f82;
-}
 .overlay {
   position: fixed;
   inset: 0;
@@ -376,7 +407,6 @@ kbd {
   color: var(--fg-high);
   cursor: pointer;
 }
-
 /* ------------------------- */
 /* Widgets
 /* ------------------------- */
@@ -405,7 +435,7 @@ kbd {
   margin: 6px 0 0;
 }
 .widget-badge {
-  font-family: "JetBrainsMonoNerdFont-Medium", sans-serif;
+  font-family: "JetBrainsMono NF", sans-serif;
   font-size: 11px;
   letter-spacing: 0.11em;
   color: var(--muted);

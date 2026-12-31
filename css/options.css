@@ -68,7 +68,8 @@ h2 {
   box-shadow: 0 2px 18px rgba(23, 147, 209, 0.3);
 }
 .primary {
-  font-family: "JetBrainsMonoNerdFont-Medium", "Roboto-Regular", sans-serif;
+  font-family:
+    "JetBrainsMonoNerdFont-Medium", "Roboto-Regular", monospace, sans-serif;
   border: 1px solid var(--border);
   background: var(--panel2);
   border-radius: 12px;
